@@ -1,0 +1,56 @@
+{
+  "label": "dense pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r1->pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r2",
+  "ref": "dense-pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r1.jsonl",
+  "arm": "dense-pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r2.jsonl",
+  "positions": 491275,
+  "top1_agreement": 0.9604111750038166,
+  "ppl_ref": 3.0815134255966017,
+  "ppl_arm": 3.07203397316662,
+  "kl_trunc_mean": 0.006147557774856528,
+  "kl_undefined": 428455,
+  "buckets": {
+    "certain": {
+      "n": 218857,
+      "flips": 67,
+      "rate": 0.0003061359700626436,
+      "ci": [
+        0.00024109096398075558,
+        0.0003887229350808479
+      ]
+    },
+    "confident": {
+      "n": 75408,
+      "flips": 174,
+      "rate": 0.002307447485677912,
+      "ci": [
+        0.001989410832889997,
+        0.002676190650047399
+      ]
+    },
+    "moderate": {
+      "n": 106214,
+      "flips": 3787,
+      "rate": 0.035654433502174857,
+      "ci": [
+        0.034555958410305086,
+        0.036786496735196565
+      ]
+    },
+    "near-tie": {
+      "n": 90796,
+      "flips": 15421,
+      "rate": 0.16984228380104852,
+      "ci": [
+        0.16741381260018806,
+        0.17229869192030445
+      ]
+    }
+  },
+  "depth": {
+    "0": {
+      "n": 491275,
+      "flips": 19449,
+      "rate": 0.0395888249961834
+    }
+  }
+}

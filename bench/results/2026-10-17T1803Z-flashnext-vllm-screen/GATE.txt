@@ -1,0 +1,13 @@
+NULL pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r2 {"ppl_delta_pct": 0.15461925357639053, "top1_agreement_pct": 96.10136888707954, "kl_mean": 0.005904622635745339, "certain_flip_pct": 0.024187549344882507, "deep_flip_pct": 3.3333333333333335, "depth_top1_agreement_pct": 90.0, "dec0_agree": "8/20", "dec30k_agree": "4/10", "greedy_agree": 12}
+CAND pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-cand-r1 {"ppl_delta_pct": 0.2765219132861024, "top1_agreement_pct": 94.82123047173172, "kl_mean": 0.009607209701498361, "certain_flip_pct": 0.07393175460133898, "deep_flip_pct": 8.333333333333334, "depth_top1_agreement_pct": 85.0, "dec0_agree": "7/20", "dec30k_agree": "1/10", "greedy_agree": 8}
+  BAR ppl_delta_pct: 0.2765 <= 0.5 ok
+  BAR certain_flip_pct: 0.0739 <= 0.1242 ok
+  BAR deep_flip_pct: 8.3333 <= 4.3333 MISS
+  BAR greedy_chunks_lost_vs_null: 4 <= 3 MISS
+VERDICT pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-cand-r1: FAIL (deep_flip_pct, greedy_chunks_lost_vs_null)
+CAND pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-ssmbf16-cand-r1 {"ppl_delta_pct": 0.22379524497890113, "top1_agreement_pct": 95.59920614726985, "kl_mean": 0.007262717514496474, "certain_flip_pct": 0.03468403302285039, "deep_flip_pct": 8.333333333333334, "depth_top1_agreement_pct": 85.0, "dec0_agree": "6/20", "dec30k_agree": "4/10", "greedy_agree": 10}
+  BAR ppl_delta_pct: 0.2238 <= 0.5 ok
+  BAR certain_flip_pct: 0.0347 <= 0.1242 ok
+  BAR deep_flip_pct: 8.3333 <= 4.3333 MISS
+  BAR greedy_chunks_lost_vs_null: 2 <= 3 ok
+VERDICT pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-ssmbf16-cand-r1: FAIL (deep_flip_pct)

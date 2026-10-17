@@ -1,0 +1,31 @@
+[2026-10-17T18:52:34Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r1: up in 160 s; VRAM 54902 MiB 60898 MiB ; RAM used 15 GiB
+[2026-10-17T18:52:39Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r1 quality: dense 491275 positions in 232 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r1 quality: depth 275 records in 262 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r1 quality: decode 90 chunks in 120 s
+[2026-10-17T19:05:51Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-cand-r1: up in 161 s; VRAM 54442 MiB 60424 MiB ; RAM used 15 GiB
+[2026-10-17T19:05:55Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-cand-r1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T19:06:07Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-cand-r1: greedy identity: 1/8 identical, differ: ['0', '1', '2', '3', '5', '6', '7'] (vs pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r1)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-cand-r1 quality: dense 491275 positions in 238 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-cand-r1 quality: depth 275 records in 278 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-cand-r1 quality: decode 90 chunks in 118 s
+[2026-10-17T19:19:27Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8g128-cand-r1: up in 161 s; VRAM 54462 MiB 60444 MiB ; RAM used 15 GiB
+[2026-10-17T19:19:31Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8g128-cand-r1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T19:19:43Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8g128-cand-r1: greedy identity: 2/8 identical, differ: ['0', '1', '2', '3', '6', '7'] (vs pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r1)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8g128-cand-r1 quality: dense 491275 positions in 240 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8g128-cand-r1 quality: depth 275 records in 278 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8g128-cand-r1 quality: decode 90 chunks in 120 s
+[2026-10-17T19:33:06Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-ssmbf16-cand-r1: retention interval -> 832 (scheduler block of this arm), rebooting
+[2026-10-17T19:36:20Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-ssmbf16-cand-r1: up in 160 s; VRAM 54840 MiB 60936 MiB ; RAM used 15 GiB
+[2026-10-17T19:36:25Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-ssmbf16-cand-r1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T19:36:37Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-ssmbf16-cand-r1: greedy identity: 3/8 identical, differ: ['0', '1', '2', '3', '6'] (vs pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r1)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-ssmbf16-cand-r1 quality: dense 491275 positions in 222 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-ssmbf16-cand-r1 quality: depth 275 records in 200 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-ssmbf16-cand-r1 quality: decode 90 chunks in 111 s
+[2026-10-17T19:48:16Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r2: up in 161 s; VRAM 54902 MiB 60896 MiB ; RAM used 15 GiB
+[2026-10-17T19:48:20Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r2: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T19:48:33Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r2: greedy identity: 2/8 identical, differ: ['0', '1', '2', '3', '5', '7'] (vs pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r1)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r2 quality: dense 491275 positions in 234 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r2 quality: depth 275 records in 264 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r2 quality: decode 90 chunks in 120 s
+[2026-10-17T19:58:55Z] done

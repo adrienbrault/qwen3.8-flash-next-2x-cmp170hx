@@ -4,8 +4,8 @@ set -euo pipefail
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
 SOURCE_DIR=${SOURCE_DIR:-$REPO_ROOT/.runtime/vllm}
-IMAGE=${IMAGE:-qwen38-flash-next-170hx:7a26091}
-REV=7a2609169c1dfe63f416ef01599d76d7c7da6a56
+IMAGE=${IMAGE:-qwen38-flash-next-170hx:05e84f6}
+REV=05e84f64f6593e9ccfc08923b121810a6edbca9f
 REMOTE=https://github.com/adrienbrault/vllm.git
 BRANCH=adrien/dominik-4dca58f/170hx
 

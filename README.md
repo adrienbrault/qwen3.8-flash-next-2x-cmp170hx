@@ -1,40 +1,56 @@
 # Qwen3.8-Flash-Next on 2x CMP 170HX (vLLM)
 
-Serving configuration, image recipe, launcher, instruments and measurements for **Qwen3.8-Flash-Next on the 2x CMP 170HX box**: two NVIDIA CMP 170HX cards (GA100, `sm_80`), with 64 GB of memory per card after the memory unlock, PCIe Gen2 x4 links and no GPU peer-to-peer access. The engine is [adrienbrault/vllm, branch `adrien/dominik-4dca58f/170hx`][fork], built on [DominikBucko/qwen38-flash-next-2x3090][base] at `4dca58f`. The served revision is **`7a26091`**, tagged `served/flashnext-170hx/2026-10-17` (served state, 2026-10-17 UTC).
+Serving configuration, image recipe, launcher, instruments and measurements for **Qwen3.8-Flash-Next on the 2x CMP 170HX box**: two NVIDIA CMP 170HX cards (GA100, `sm_80`), with 64 GB of memory per card after the memory unlock, PCIe Gen2 x4 links and no GPU peer-to-peer access. The engine is [adrienbrault/vllm, branch `adrien/dominik-4dca58f/170hx`][fork], built on [DominikBucko/qwen38-flash-next-2x3090][base] at `4dca58f`. The served revision is **`05e84f6`**, tagged `served/flashnext-170hx/2026-10-17-2` (served since 2026-10-17 20:04 UTC).
 
 The checkpoint is [albucino/Qwen3.8-Flash-Next-W4A16-FP8PLE][model], served as `flashnext` on port `8022`. The policy uses pipeline parallelism across both cards, all experts resident on GPU, three MTP draft tokens, up to 32 sequences, a 131,072-token request window, and 20 GiB of BF16 KV cache per card. The shared logical KV pool holds **1,154,197 tokens** ([2026-10-16 11:31 UTC, `2026-10-16T1131Z-flashnext-vllm-screen`][r1131]). The FP8 PLE table is read from the checkpoint on host NVMe through an offload worker. This repository contains no model weights.
 
 ## Numbers
 
-The served decode policy (early PLE, decode fusions, native PLE row reads, balanced pipeline cohorts and the Marlin MoE kernel) was measured on 2026-10-17 UTC in the interleaved screen [`2026-10-17T1048Z-flashnext-vllm-screen`][r1048]. [`bench.sh`](scripts/bench.sh) supplies chat requests at temperature zero with thinking enabled; each boot’s rate is `1000 / mean TPOT`, and the table retains the round note’s means of printed boot figures. The secondary wall-time aggregate is all completion tokens divided by the benchmark duration.
+The served W8 decode policy was measured on 2026-10-17 UTC in [`2026-10-17T1741Z-flashnext-vllm-screen`][r1741]: base, W8, base, W8 on the same `:cand` image, which became the served image. Both arms use PP2, all experts on GPU, MTP 3, 32 sequence slots, 20 GiB BF16 KV per card, early/native PLE, decode fusions, balanced pipeline cohorts and Marlin W4A16 MoE. W8 adds per-output-channel INT8 GDN/QSA/output projections through Marlin W8A16. [`bench.sh`](scripts/bench.sh) supplies temperature-zero chat with thinking enabled; each boot’s per-stream estimator is `1000 / mean TPOT`, a reciprocal of a mean. Bold figures below are arithmetic means of the printed boot figures, with both boots in parentheses. The c8 figure is the secondary wall-time aggregate: completion tokens divided by benchmark duration.
 
-| workload | concurrent requests | output tokens per request | per-stream decode, tok/s | secondary wall-time aggregate, tok/s | source |
-| --- | ---: | ---: | ---: | ---: | --- |
-| thinking-on prose | 1 | 512 | **140.6** (140.9 / 140.3) | — | [2026-10-17, T1048Z][r1048] |
-| thinking-on prose | 4 | 512 | **91.7** (91.3 / 92.0) | — | [2026-10-17, T1048Z][r1048] |
-| thinking-on mixed prose/code | 8 | 512 | — | **531.6** (529.6 / 533.6) | [2026-10-17, T1048Z][r1048] |
-| thinking-off structured probe | 1 | 400-token limit | **about 213** (212.5 / 212.7) | — | [2026-10-17, T1048Z][r1048] |
+| workload | concurrent requests | output tokens per request | metric, tok/s | served W8 | same-session base | source |
+| --- | ---: | ---: | --- | ---: | ---: | --- |
+| thinking-on prose | 1 | 512 | per-stream decode | **149.4** (148.4 / 150.4) | 137.9 (140.4 / 135.3) | [2026-10-17, T1741Z][r1741] |
+| thinking-on prose | 4 | 512 | per-stream decode | **99.3** (98.7 / 99.8) | 94.7 (96.6 / 92.7) | [2026-10-17, T1741Z][r1741] |
+| thinking-on mixed prose/code | 8 | 512 | secondary wall-time aggregate | **550.0** (551.8 / 548.1) | 530.9 (534.2 / 527.6) | [2026-10-17, T1741Z][r1741] |
+| thinking-off structured probe | 1 | 400-token limit; median 400 | per-stream decode | **230.2** (229.8 / 230.5) | 214.7 (217.9 / 211.5) | [2026-10-17, T1741Z][r1741] |
 
-The structured probe is [`decode_probe.py`](scripts/decode_probe.py): temperature zero, two prompts, two requests per prompt per boot; each figure is the boot’s median decode rate ([2026-10-17, T0020Z][r0020]).
+The structured probe is [`decode_probe.py`](scripts/decode_probe.py), temperature zero, two prompts and two requests per prompt per boot; each boot figure is the median decode rate. Chat mean time to first token is separate from decode: W8 c1 190 / 188 ms, c4 256 / 280 ms, c8 293 / 284 ms; base c1 187 / 187 ms, c4 249 / 267 ms, c8 271 / 281 ms ([2026-10-17, T1741Z][r1741]).
 
-| prefill workload | random input tokens, before chat template | prompt-processing rate, tok/s | conditions and source |
+| prefill workload | random input tokens, before chat template | prompt-processing rate, tok/s | measured configuration and source |
 | --- | ---: | ---: | --- |
-| 8k | 8,192 | **5,077** (4,730 / 5,694 / 4,825 / 5,059) | served stack; four boots, 12 prompts each; [2026-10-17 11:13 and 11:34 UTC, `2026-10-17T1134Z-flashnext-vllm-screen`][r1134] |
-| 16k | 16,384 | **5,092** (5,215 / 4,968) | cap 4, Humming kernel; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
-| 32k | 32,768 | **5,683** (5,508 / 5,858) | cap 4, Humming kernel; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
-| 128k shape | 126,976 | **5,718** (5,496 / 6,301 / 5,589 / 5,484) | served stack; four boots, 3 prompts each; [2026-10-17, T1134Z][r1134] |
+| 8k | 8,192 | **4,651** (4,472 / 4,830) | served W8; two boots, 4 prompts each; same-session base 4,440 (4,429 / 4,451); [2026-10-17 17:41 UTC, `2026-10-17T1741Z-flashnext-vllm-screen`][r1741] |
+| 16k | 16,384 | **5,092** (5,215 / 4,968) | cap 4, Humming MoE, W8 disabled, before the decode changes; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
+| 32k | 32,768 | **5,683** (5,508 / 5,858) | cap 4, Humming MoE, W8 disabled, before the decode changes; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
+| 128k shape | 126,976 | **5,718** (5,496 / 6,301 / 5,589 / 5,484) | Marlin MoE with early/native PLE, fusions and PP balance, W8 disabled; four boots, 3 prompts each; [2026-10-17 11:13 and 11:34 UTC, `2026-10-17T1134Z-flashnext-vllm-screen`][r1134] |
 
-The 8k and 128k rows were measured on the served image and configuration over four boots ([2026-10-17, T1134Z][r1134]); the same screens measured the previous Humming MoE kernel at 5,291 (8k) and 6,121 (128k) tok/s, so the Marlin kernel costs 4 % to 7 % of prefill rate ([2026-10-17, T0815Z][r0815] has the configuration before Marlin). The 16k and 32k rows come from the chunk-cap runtime with the Humming kernel, before the decode changes, with pipeline parallelism, all experts on GPU, MTP 3, 32 sequences and 20 GiB KV per card ([2026-10-16, T2005Z][r2005]). Prompt-processing rate is actual input tokens, including the chat template, divided by mean time to first token; requests run serially and ask for one output token.
+The 16k, 32k and 128k shapes have not been remeasured with W8. Their common policy was PP2, all experts on GPU, MTP 3, 32 sequences and 20 GiB KV per card. Prompt-processing rate is actual input tokens including the chat template, divided by mean time to first token; requests run serially at temperature zero with one output token. The W8 8k screen uses 4 prompts per boot, fewer than the 12-prompt Marlin measurements now in [history](docs/HISTORY.md#marlin-before-w8), so those screens do not isolate a W8 prefill effect.
 
 ### Conditions
 
-Decode used short natural prompts, the chat template and the configuration above; request counts were 6 / 16 / 40 at concurrency 1 / 4 / 8. Prefill used random tokens, a separate seed per shape and no recorded prefix-cache hits. The measurement profile was SM offset +150, HBM NDIV 70 and a 175 W cap per card, as recorded in the [2026-10-16 recipe screen][r0833] and the [all-GPU screen][r0956]. The two-boot spread is shown directly in the tables; method details are [below](#how-the-numbers-are-measured).
+Decode used short natural prompts and the chat template; request counts were 6 / 16 / 40 at concurrency 1 / 4 / 8. Each boot completed all requests without failures and recorded 3,072 / 8,192 / 20,480 output tokens, establishing 512 tokens per chat request ([2026-10-17, T1741Z][r1741]). Prefill used random tokens and a fresh seed per invocation; the small T1741Z archive does not retain a prefix-cache hit counter or an explicit page-cache warm-up record. The measurement profile was SM offset +150, HBM NDIV 70 and a 175 W cap per card, as recorded in the [2026-10-16 recipe screen][r0833] and the [all-GPU screen][r0956]. Both boot figures are shown; method details are [below](#how-the-numbers-are-measured).
 
-Also passing: known-answer checks, 20/20 on every boot of [2026-10-17, T1048Z][r1048] and [T1134Z][r1134].
+Known-answer checks passed 20/20 on every boot of [2026-10-17, T1741Z][r1741] and both quality screens, [T1803Z][r1803] and [T1849Z][r1849].
+
+### Quality
+
+W8 changes numerics and is not bit-identical. The owner accepted the change after quality gate r2 ([2026-10-17 18:49 UTC, `2026-10-17T1849Z-flashnext-vllm-screen`][r1849]); its bars were registered at 18:50 UTC before r2 data. [`scripts/quality/`](scripts/quality/README.md) scores 240 documents of code, scripts, wikitext and agent traces at concurrency one, with temperature-zero completions: 491,275 teacher-forced positions with top-20 logprobs, sparse next-token depth probes, and greedy generations up to 128 tokens. REF is the pre-W8 Marlin configuration; NULL is that same configuration rebooted. The served stack has cross-boot nondeterminism: NULL itself agrees with REF on only 96.04 % of top-1 predictions.
+
+| metric vs REF, 2026-10-17 T1849Z | NULL reboot | served W8 channel | W8 g128 | BF16 GDN state | r2 bar |
+| --- | ---: | ---: | ---: | ---: | --- |
+| truncated KL mean | 0.0061 | 0.0095 | 0.0078 | 0.0071 | diagnostic |
+| corpus PPL delta | -0.308 % | -0.040 % | +0.015 % | -0.035 % | <= max(2 × abs(NULL), 0.5 %) = 0.6152 % |
+| top-1 agreement | 96.04 % | 94.89 % | 95.33 % | 95.61 % | diagnostic |
+| top-1 flips, REF p1 > 0.99 | 0.031 % | 0.054 % | 0.042 % | 0.033 % | <= NULL + 0.10 percentage points = 0.1306 % |
+| depth >= 64k flips | 9/175 | 16/175; p = 0.106 | 18/175; p = 0.054 | 10/175; p = 0.500 | one-sided Fisher p >= 0.05 vs NULL |
+| fully agreeing greedy chunks | 35/90 | 33/90; p = 0.439 | 27/90; p = 0.136 | 33/90; p = 0.439 | one-sided Fisher p >= 0.05 for divergence vs NULL |
+| verdict | reference noise | PASS | PASS | PASS | all four bars |
+
+The table follows [`GATE.txt`](bench/results/2026-10-17T1849Z-flashnext-vllm-screen/GATE.txt); only W8 channel was promoted. Depth bins use nominal prefix lengths, with actual token counts retained by the probe; 175 deep probes were recorded against 200 requested, and greedy totals comprise 60 cold and 30 padded-context chunks. These samples and passing tests do not establish numerical equivalence. Gate r1 ([2026-10-17 18:03 UTC, `2026-10-17T1803Z-flashnext-vllm-screen`][r1803]) recorded W8 FAIL on depth (5/60 vs NULL 2/60) and greedy (8/30 vs 12/30). Its fixed depth margin of 1 percentage point was smaller than one flip (1.67 points); its greedy margin was 3 chunks. R2 replaced both sparse-sample bars with Fisher tests and increased the sample sizes; the r1 verdict remains recorded.
 
 ## Served configuration
 
-The served state dated 2026-10-17 UTC uses [`scripts/serving.env`](scripts/serving.env), the `7a26091` image built by [`scripts/build.sh`](scripts/build.sh), and the tag `served/flashnext-170hx/2026-10-17`. The policy’s decode evidence is [T0020Z][r0020]; KV capacity is [2026-10-16, T1131Z][r1131]; the chunk policy is [2026-10-16, T2005Z][r2005]. Host paths, image selection, bind address, port and model alias are variables in [`host.env.example`](scripts/host.env.example).
+The served state since 2026-10-17 20:04 UTC uses [`scripts/serving.env`](scripts/serving.env), the `05e84f6` image built by [`scripts/build.sh`](scripts/build.sh), and the tag `served/flashnext-170hx/2026-10-17-2`. W8 decode evidence is [T1741Z][r1741] and quality evidence is [T1849Z][r1849]; KV capacity is [2026-10-16, T1131Z][r1131]; the chunk policy is [2026-10-16, T2005Z][r2005]. Host paths, image selection, bind address, port and model alias are variables in [`host.env.example`](scripts/host.env.example).
 
 | variable | value | purpose |
 | --- | --- | --- |
@@ -59,6 +75,9 @@ The served state dated 2026-10-17 UTC uses [`scripts/serving.env`](scripts/servi
 | `QWEN38_FUSE_QSA_ZEROFILL` | `1` | Fuse QSA zero-fill work. |
 | `QWEN38_PLE_FAST` | `1` | Native FP8 lookup with nonblocking reads and cold-row I/O workers. |
 | `QWEN38_PP_BALANCE` | `1` | Balance decode cohorts between pipeline phases. |
+| `QWEN38_W8_DENSE` | `int8` | Quantize 48 dense projections per stage at load and run them through Marlin W8A16; changes numerics. |
+| `QWEN38_W8_SCOPE` | `gdn,qsa,out` | Quantize GDN/QSA/output projections; indexer, router, gates/control, HC, shared experts, PLE, heads and MTP drafter stay BF16. |
+| `QWEN38_W8_GROUP_SIZE` | `-1` | Per-output-channel INT8 scales. |
 | `QWEN38_DYNAMIC_MTP_GRAPHS` | `0` | Batch-size draft scheduling is disabled in the served policy. |
 | `QWEN38_STREAM_GROUP` | `80` | Retained runtime expert-stream grouping. |
 | `QWEN38_CPU_PREFILL_MAX` | `384` | Retained CPU-prefill threshold; CPU experts are disabled. |
@@ -83,6 +102,8 @@ The [public fork][fork] carries the runtime changes on top of the [DominikBucko 
 | Prefill chunk cap | Bound each prompt’s uncached work so both pipeline stages can process parts of one prompt. | [2026-10-16, T1929Z][r1929] and [T2005Z][r2005] |
 | Decode | Submit PLE after input preparation; fuse sigmoid/multiply and QSA zero-fill, defer the shared add; use native FP8 PLE lookup with nonblocking cached reads and a thread pool for cold rows; spread decode cohorts across pipeline phases. | [2026-10-16, T2142Z][r2142], [T2335Z][r2335]; [2026-10-17, T0020Z][r0020] |
 
+The runtime includes W8 dense projections and two default-off experiments added in the served revision; W8 uses vLLM’s Marlin W8A16 kernels. The experiments are not enabled by the served policy.
+
 The runtime also includes CUDA-graph support for a batch-size draft schedule. The served policy keeps a fixed MTP depth; the schedule was screened but not promoted ([2026-10-17, T0020Z][r0020]). Attribution is in [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
 ## Why pipeline parallel on these cards
@@ -98,11 +119,11 @@ These rows use different checkpoint formats and runtime recipes; they do not iso
 
 ## How the numbers are measured
 
-[`bench.sh`](scripts/bench.sh) uses `vllm bench serve` against the chat endpoint. The decode shapes are `c1`, `c4`, `c8`, `c16`, `c24` and `c32`, with 6, 16, 40, 40, 72 and 96 requests respectively. `OUT` defaults to 512 tokens, temperature is zero and thinking uses the checkpoint’s default chat template. Earlier shapes use natural prose prompts; the larger shapes include code. The archived [2026-10-17 T0020Z records][r0020] returned 512 tokens per request. The current wrapper sets `--ignore-eos` explicitly; the archived records, rather than that wrapper change, establish the measured lengths.
+[`bench.sh`](scripts/bench.sh) uses `vllm bench serve` against the chat endpoint. The decode shapes are `c1`, `c4`, `c8`, `c16`, `c24` and `c32`, with 6, 16, 40, 40, 72 and 96 requests respectively. `OUT` defaults to 512 tokens, temperature is zero and thinking uses the checkpoint’s default chat template. Earlier shapes use natural prose prompts; the larger shapes include code. The [2026-10-17 T1741Z run log][r1741] records the requested 512 output tokens per chat request without failures; the archived [T0020Z records][r0020] also returned 512 tokens per request. The current wrapper sets `--ignore-eos` explicitly; the archived records, rather than that wrapper change, establish the measured lengths.
 
-The per-stream estimator is the reciprocal of mean time per output token, `1000 / mean_tpot_ms`; it is not a mean of per-request decode rates. The c8 total is the benchmark’s `output_throughput`, which includes first-token latency, request turnover and draining. The saved records do not contain the simultaneous-stream decode aggregate, so it is not reconstructed by multiplication. First-token latency stays in the raw JSON ([2026-10-17, T0020Z][r0020]).
+The per-stream estimator is the reciprocal of mean time per output token, `1000 / mean_tpot_ms`; it is not a mean of per-request decode rates. The c8 total is the benchmark’s `output_throughput`, which includes first-token latency, request turnover and draining. The saved records do not contain the simultaneous-stream decode aggregate, so it is not reconstructed by multiplication. First-token latency is reported separately in [Numbers](#numbers) and the [2026-10-17 T1741Z run log][r1741].
 
-Prefill shapes ask for random input lengths 8,192, 16,384, 32,768 and 126,976 with one output token and concurrency one. Their default counts are 4, 2, 2 and 1; `PREFILL_REPS` multiplies those counts. Each invocation chooses a fresh seed; each prefill shape uses its own offset. The larger T2005Z run used `PREFILL_REPS=3`; the 2026-10-17 T0815Z run used `PREFILL_REPS=3` on the served image for 8k and 128k ([2026-10-16, T1929Z][r1929], [T2005Z][r2005], [2026-10-17, T0815Z][r0815]).
+Prefill shapes ask for random input lengths 8,192, 16,384, 32,768 and 126,976 with one output token and concurrency one. Their default counts are 4, 2, 2 and 1; `PREFILL_REPS` multiplies those counts. Each invocation chooses a fresh seed; each prefill shape uses its own offset. The larger T2005Z run used `PREFILL_REPS=3`; the 2026-10-17 T0815Z run used `PREFILL_REPS=3` on the pre-Marlin image for 8k and 128k ([2026-10-16, T1929Z][r1929], [T2005Z][r2005], [2026-10-17, T0815Z][r0815]).
 
 [`decode_probe.py`](scripts/decode_probe.py) uses thinking off, temperature zero and a 400-token limit. It measures code, structured text and prose separately, using server completion-token usage and the interval between the first and last content or reasoning events. Stream events can hold multiple tokens. [`known_answers.py`](scripts/known_answers.py) checks answer patterns and malformed text; [`greedy_ident.py`](scripts/greedy_ident.py) captures fixed greedy replies for inspection. Greedy equality is not a promotion gate because identical configurations also differ between boots ([2026-10-16, T2142Z][r2142]).
 
@@ -121,7 +142,7 @@ cp scripts/host.env.example scripts/host.env
 bash scripts/serve.sh
 ```
 
-The build wrapper clones the public runtime branch into `.runtime/vllm`, checks out `7a26091` and builds its `docker/Dockerfile` as `qwen38-flash-next-170hx:7a26091`. `SOURCE_DIR` and `IMAGE` can override the output locations. Existing runtime checkouts must be clean. The runtime recipe may resolve external base images and dependencies; the revision pin alone is not a byte-for-byte image guarantee. Build and GPU execution were not run during repository preparation.
+The build wrapper clones the public runtime branch into `.runtime/vllm`, checks out `05e84f6` and builds its `docker/Dockerfile` as `qwen38-flash-next-170hx:05e84f6`. `SOURCE_DIR` and `IMAGE` can override the output locations. Existing runtime checkouts must be clean. The runtime recipe may resolve external base images and dependencies; the revision pin alone is not a byte-for-byte image guarantee. Build and GPU execution were not run during repository preparation.
 
 The launcher loads `host.env`, then `serving.env`, then an optional override file. `HOST_ENV` and `SERVING_ENV` can select other files. The sample host file leaves binding at the runtime’s loopback default; set `PUBLISH_ADDR` and provide `VLLM_API_KEY` through a private environment when exposing the API. All instruments accept `VLLM_API_KEY`.
 
@@ -141,9 +162,11 @@ python3 scripts/decode_probe.py 8022 2
 python3 scripts/known_answers.py 8022 2
 
 # Build a candidate image with IMAGE=qwen38-flash-next-170hx:cand, then compare.
-SHAPES="c1 c4 c8" bash scripts/screen.sh \
-  "pp2-s32-kv20-pc4-pleearly-fuse-cand pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand pp2-s32-kv20-pc4-pleearly-fuse-cand pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand"
+SHAPES="c1 c4 c8 prefill" bash scripts/screen.sh \
+  "pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-cand pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-cand"
 ```
+
+For quality screens, set `QUALITY=1` and `CORPUS` as described in [`scripts/quality/README.md`](scripts/quality/README.md); the driver runs the quality probes after known-answer checks.
 
 The screen requires `flock`, `curl`, Python, the vLLM benchmark CLI, Docker access and `nvidia-smi`. It stops an active `flashnext` service and restores it on exit; `SERVICE` selects another service and an empty value disables service management. Run it after draining clients. Its local outputs include boot logs and generated replies, which need review before publication. Published round notes live under [`bench/results/`](bench/results/); promotions are in [`docs/HISTORY.md`](docs/HISTORY.md).
 
@@ -166,3 +189,7 @@ Original repository material is under [MIT](LICENSE). Runtime dependencies and w
 [r2335]: bench/results/2026-10-16T2335Z-flashnext-vllm-screen/NOTES.md
 [r0020]: bench/results/2026-10-17T0020Z-flashnext-vllm-screen/NOTES.md
 [r0052]: bench/results/2026-10-17T0052Z-flashnext-stock-boot/NOTES.md
+
+[r1741]: bench/results/2026-10-17T1741Z-flashnext-vllm-screen/NOTES.md
+[r1803]: bench/results/2026-10-17T1803Z-flashnext-vllm-screen/NOTES.md
+[r1849]: bench/results/2026-10-17T1849Z-flashnext-vllm-screen/NOTES.md

@@ -3,7 +3,8 @@
 # Usage: screen.sh "pp2-s32-kv20-pc4-cand pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand"
 # Repeat the arm list for interleaved x2. SHAPES and PREFILL_REPS pass through to bench.sh.
 # Suffixes: -nomtp, -s8/-s16/-s24/-s32, -kvN, -mtpN, -mbtN, -pcN, -pletN,
-# -splitN, -lpA_B, -int8, -fp8, -schedN, -cand, -pleearly, -fuse, -plefast, -ppbal, -dmtp.
+# -splitN, -lpA_B, -int8, -fp8, -schedN, -cand, -pleearly, -fuse, -plefast, -ppbal, -dmtp,
+# -marlin, -w8, -w8g128, -ssmbf16. QUALITY=1 runs quality probes instead of throughput.
 set -euo pipefail
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
@@ -96,6 +97,7 @@ QWEN38_FUSE_QSA_ZEROFILL=0
 QWEN38_PLE_FAST=0
 QWEN38_PP_BALANCE=0
 QWEN38_DYNAMIC_MTP_GRAPHS=0
+unset QWEN38_W8_DENSE QWEN38_W8_SCOPE QWEN38_W8_GROUP_SIZE
 unset QWEN38_PLE_THREADS VLLM_PP_LAYER_PARTITION
 VLLM_PREFIX_CACHE_RETENTION_INTERVAL=1600
 KV_CACHE_DTYPE=auto
@@ -138,6 +140,12 @@ ENV
   [[ $a == *-dmtp* ]] && echo 'QWEN38_DYNAMIC_MTP_GRAPHS=1' >> "$x"
   [[ $a == *-fuse* ]] && printf '%s\n' 'QWEN38_FUSE_SIGMOID_MUL=1' 'QWEN38_DEFER_SHARED_ADD=1' 'QWEN38_FUSE_QSA_ZEROFILL=1' >> "$x"
   [[ $a =~ -pc([0-9]+)($|-) ]] && echo "QWEN38_PREFILL_CHUNKS=${BASH_REMATCH[1]}" >> "$x"
+  [[ $a == *-marlin* ]] && echo 'EXTRA_VLLM_ARGS="--mamba-ssm-cache-dtype float32 --moe-backend marlin"' >> "$x"
+  if [[ $a =~ -w8(g128)?($|-) ]]; then
+    printf '%s\n' 'QWEN38_W8_DENSE=int8' 'QWEN38_W8_SCOPE=gdn,qsa,out' 'QWEN38_W8_GROUP_SIZE=-1' >> "$x"
+    [[ $a == *-w8g128* ]] && echo 'QWEN38_W8_GROUP_SIZE=128' >> "$x"
+  fi
+  [[ $a == *-ssmbf16* ]] && echo 'EXTRA_VLLM_ARGS="--mamba-ssm-cache-dtype bfloat16 --moe-backend marlin"' >> "$x"
   shapes=${SHAPES:-$shapes}
   for attempt in 1 2; do
     "$SCRIPT_DIR/serve.sh" "$x" > "$R/serve-$label.log" 2>&1 &
@@ -177,11 +185,17 @@ ENV
       else
         first=$label
       fi
-      if ! SHAPES="$shapes" PREFILL_REPS="${PREFILL_REPS:-1}" "$SCRIPT_DIR/bench.sh" "$PORT" "$R" "$label" 2>&1 | tee -a "$R/run.log"; then
-        failed=1
-      fi
-      if ! python3 "$SCRIPT_DIR/decode_probe.py" "$PORT" 2 2>&1 | sed "s/^/$label probe /" | tee -a "$R/run.log"; then
-        failed=1
+      if [[ ${QUALITY:-0} == 1 ]]; then
+        if ! bash "$SCRIPT_DIR/quality/quality.sh" "$PORT" "$R" "$label" 2>&1 | tee -a "$R/run.log"; then
+          failed=1
+        fi
+      else
+        if ! SHAPES="$shapes" PREFILL_REPS="${PREFILL_REPS:-1}" "$SCRIPT_DIR/bench.sh" "$PORT" "$R" "$label" 2>&1 | tee -a "$R/run.log"; then
+          failed=1
+        fi
+        if ! python3 "$SCRIPT_DIR/decode_probe.py" "$PORT" 2 2>&1 | sed "s/^/$label probe /" | tee -a "$R/run.log"; then
+          failed=1
+        fi
       fi
     fi
   fi

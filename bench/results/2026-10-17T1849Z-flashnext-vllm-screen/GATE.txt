@@ -1,0 +1,19 @@
+NULL pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-cand-r2 {"ppl_delta_pct": -0.3076232720987231, "top1_agreement_pct": 96.04111750038166, "kl_mean": 0.006147557774856528, "certain_flip_pct": 0.030613597006264363, "deep_flip_pct": 5.142857142857143, "deep_flips": 9, "deep_n": 175, "depth_top1_agreement_pct": 90.18181818181819, "dec0_agree": "25/60", "greedy_n": 90, "dec30k_agree": "10/30", "greedy_agree": 35}
+CAND pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-cand-r1 {"ppl_delta_pct": -0.04036822117898418, "top1_agreement_pct": 94.88514579410717, "kl_mean": 0.00954729238874304, "certain_flip_pct": 0.05437340363799193, "deep_flip_pct": 9.142857142857142, "deep_flips": 16, "deep_n": 175, "depth_top1_agreement_pct": 88.36363636363636, "dec0_agree": "26/60", "greedy_n": 90, "dec30k_agree": "7/30", "greedy_agree": 33}
+  BAR ppl_delta_pct: -0.0404 <= 0.6152 ok
+  BAR certain_flip_pct: 0.0544 <= 0.1306 ok
+  BAR deep_flips_fisher_p_ge_0.05: -0.1062 <= -0.05 ok
+  BAR greedy_diverged_fisher_p_ge_0.05: -0.4389 <= -0.05 ok
+VERDICT pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-cand-r1: PASS
+CAND pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8g128-cand-r1 {"ppl_delta_pct": 0.015159703327603915, "top1_agreement_pct": 95.33031397893237, "kl_mean": 0.007812683527064254, "certain_flip_pct": 0.0420365809638257, "deep_flip_pct": 10.285714285714286, "deep_flips": 18, "deep_n": 175, "depth_top1_agreement_pct": 86.54545454545455, "dec0_agree": "20/60", "greedy_n": 90, "dec30k_agree": "7/30", "greedy_agree": 27}
+  BAR ppl_delta_pct: 0.0152 <= 0.6152 ok
+  BAR certain_flip_pct: 0.042 <= 0.1306 ok
+  BAR deep_flips_fisher_p_ge_0.05: -0.0538 <= -0.05 ok
+  BAR greedy_diverged_fisher_p_ge_0.05: -0.1361 <= -0.05 ok
+VERDICT pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8g128-cand-r1: PASS
+CAND pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-ssmbf16-cand-r1 {"ppl_delta_pct": -0.035181590383980624, "top1_agreement_pct": 95.60938374637423, "kl_mean": 0.007064055092561087, "certain_flip_pct": 0.03289819379777663, "deep_flip_pct": 5.714285714285714, "deep_flips": 10, "deep_n": 175, "depth_top1_agreement_pct": 92.0, "dec0_agree": "22/60", "greedy_n": 90, "dec30k_agree": "11/30", "greedy_agree": 33}
+  BAR ppl_delta_pct: -0.0352 <= 0.6152 ok
+  BAR certain_flip_pct: 0.0329 <= 0.1306 ok
+  BAR deep_flips_fisher_p_ge_0.05: -0.5 <= -0.05 ok
+  BAR greedy_diverged_fisher_p_ge_0.05: -0.4389 <= -0.05 ok
+VERDICT pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-ssmbf16-cand-r1: PASS
