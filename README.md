@@ -6,31 +6,31 @@ The checkpoint is [albucino/Qwen3.8-Flash-Next-W4A16-FP8PLE][model], served as `
 
 ## Numbers
 
-The served decode policy (early PLE, decode fusions, native PLE row reads and balanced pipeline cohorts) was measured on 2026-10-17 UTC in the interleaved screen [`2026-10-17T0020Z-flashnext-vllm-screen`][r0020]. [`bench.sh`](scripts/bench.sh) supplies chat requests at temperature zero with thinking enabled; each boot’s rate is `1000 / mean TPOT`, and the table retains the round note’s means of printed boot figures. The secondary wall-time aggregate is all completion tokens divided by the benchmark duration.
+The served decode policy (early PLE, decode fusions, native PLE row reads, balanced pipeline cohorts and the Marlin MoE kernel) was measured on 2026-10-17 UTC in the interleaved screen [`2026-10-17T1048Z-flashnext-vllm-screen`][r1048]. [`bench.sh`](scripts/bench.sh) supplies chat requests at temperature zero with thinking enabled; each boot’s rate is `1000 / mean TPOT`, and the table retains the round note’s means of printed boot figures. The secondary wall-time aggregate is all completion tokens divided by the benchmark duration.
 
 | workload | concurrent requests | output tokens per request | per-stream decode, tok/s | secondary wall-time aggregate, tok/s | source |
 | --- | ---: | ---: | ---: | ---: | --- |
-| thinking-on prose | 1 | 512 | **135.0** (134.2 / 135.7) | — | [2026-10-17, T0020Z][r0020] |
-| thinking-on prose | 4 | 512 | **91.0** (89.4 / 92.5) | — | [2026-10-17, T0020Z][r0020] |
-| thinking-on mixed prose/code | 8 | 512 | — | **498.3** (491.9 / 504.6) | [2026-10-17, T0020Z][r0020] |
-| thinking-off structured probe | 1 | 400-token limit | **about 209** (209.5 / 208.8) | — | [2026-10-17, T0020Z][r0020] |
+| thinking-on prose | 1 | 512 | **140.6** (140.9 / 140.3) | — | [2026-10-17, T1048Z][r1048] |
+| thinking-on prose | 4 | 512 | **91.7** (91.3 / 92.0) | — | [2026-10-17, T1048Z][r1048] |
+| thinking-on mixed prose/code | 8 | 512 | — | **531.6** (529.6 / 533.6) | [2026-10-17, T1048Z][r1048] |
+| thinking-off structured probe | 1 | 400-token limit | **about 213** (212.5 / 212.7) | — | [2026-10-17, T1048Z][r1048] |
 
 The structured probe is [`decode_probe.py`](scripts/decode_probe.py): temperature zero, two prompts, two requests per prompt per boot; each figure is the boot’s median decode rate ([2026-10-17, T0020Z][r0020]).
 
 | prefill workload | random input tokens, before chat template | prompt-processing rate, tok/s | conditions and source |
 | --- | ---: | ---: | --- |
-| 8k | 8,192 | **5,529** (5,589 / 5,468) | served stack; two boots, 12 prompts each; [2026-10-17 08:15 UTC, `2026-10-17T0815Z-flashnext-vllm-screen`][r0815] |
-| 16k | 16,384 | **5,092** (5,215 / 4,968) | cap 4; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
-| 32k | 32,768 | **5,683** (5,508 / 5,858) | cap 4; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
-| 128k shape | 126,976 | **6,391** (6,142 / 6,639) | served stack; two boots, 3 prompts each; [2026-10-17, T0815Z][r0815] |
+| 8k | 8,192 | **5,077** (4,730 / 5,694 / 4,825 / 5,059) | served stack; four boots, 12 prompts each; [2026-10-17 11:13 and 11:34 UTC, `2026-10-17T1134Z-flashnext-vllm-screen`][r1134] |
+| 16k | 16,384 | **5,092** (5,215 / 4,968) | cap 4, Humming kernel; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
+| 32k | 32,768 | **5,683** (5,508 / 5,858) | cap 4, Humming kernel; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
+| 128k shape | 126,976 | **5,718** (5,496 / 6,301 / 5,589 / 5,484) | served stack; four boots, 3 prompts each; [2026-10-17, T1134Z][r1134] |
 
-The 8k and 128k rows were measured on the served image and configuration ([2026-10-17, T0815Z][r0815]); the same screen measured the chunk-cap-only configuration at 5,375 (8k) and 6,368 (128k) tok/s, so the decode changes leave prefill unchanged. The 16k and 32k rows come from the chunk-cap runtime before the decode changes, with pipeline parallelism, all experts on GPU, MTP 3, 32 sequences and 20 GiB KV per card ([2026-10-16, T2005Z][r2005]). Prompt-processing rate is actual input tokens, including the chat template, divided by mean time to first token; requests run serially and ask for one output token.
+The 8k and 128k rows were measured on the served image and configuration over four boots ([2026-10-17, T1134Z][r1134]); the same screens measured the previous Humming MoE kernel at 5,291 (8k) and 6,121 (128k) tok/s, so the Marlin kernel costs 4 % to 7 % of prefill rate ([2026-10-17, T0815Z][r0815] has the configuration before Marlin). The 16k and 32k rows come from the chunk-cap runtime with the Humming kernel, before the decode changes, with pipeline parallelism, all experts on GPU, MTP 3, 32 sequences and 20 GiB KV per card ([2026-10-16, T2005Z][r2005]). Prompt-processing rate is actual input tokens, including the chat template, divided by mean time to first token; requests run serially and ask for one output token.
 
 ### Conditions
 
 Decode used short natural prompts, the chat template and the configuration above; request counts were 6 / 16 / 40 at concurrency 1 / 4 / 8. Prefill used random tokens, a separate seed per shape and no recorded prefix-cache hits. The measurement profile was SM offset +150, HBM NDIV 70 and a 175 W cap per card, as recorded in the [2026-10-16 recipe screen][r0833] and the [all-GPU screen][r0956]. The two-boot spread is shown directly in the tables; method details are [below](#how-the-numbers-are-measured).
 
-Also passing: known-answer checks, 20/20 on every boot of [2026-10-17, T0020Z][r0020].
+Also passing: known-answer checks, 20/20 on every boot of [2026-10-17, T1048Z][r1048] and [T1134Z][r1134].
 
 ## Served configuration
 
@@ -39,7 +39,7 @@ The served state dated 2026-10-17 UTC uses [`scripts/serving.env`](scripts/servi
 | variable | value | purpose |
 | --- | --- | --- |
 | `QWEN38_PP` | `2` | Pipeline layout across the cards. |
-| `EXTRA_VLLM_ARGS` | `--mamba-ssm-cache-dtype float32` | Keep the recurrent-state dtype equal on both stages. |
+| `EXTRA_VLLM_ARGS` | `--mamba-ssm-cache-dtype float32 --moe-backend marlin` | Keep the recurrent-state dtype equal on both stages; run the routed experts on vLLM's Marlin W4A16 MoE kernel. |
 | `QWEN38_HOT_ONLY` | `0` | Use the ordinary GPU MoE path. |
 | `CPU_OFFLOAD_GB` | `0` | No CPU expert execution. |
 | `MEMORY_LIMIT` | `auto` | Runtime host-memory policy. |
@@ -158,6 +158,8 @@ Original repository material is under [MIT](LICENSE). Runtime dependencies and w
 [r1929]: bench/results/2026-10-16T1929Z-flashnext-vllm-screen/NOTES.md
 [r2005]: bench/results/2026-10-16T2005Z-flashnext-vllm-screen/NOTES.md
 [r0815]: bench/results/2026-10-17T0815Z-flashnext-vllm-screen/NOTES.md
+[r1048]: bench/results/2026-10-17T1048Z-flashnext-vllm-screen/NOTES.md
+[r1134]: bench/results/2026-10-17T1134Z-flashnext-vllm-screen/NOTES.md
 [r2142]: bench/results/2026-10-16T2142Z-flashnext-vllm-screen/NOTES.md
 [r2242]: bench/results/2026-10-16T2242Z-flashnext-vllm-screen/NOTES.md
 [r2312]: bench/results/2026-10-16T2312Z-morrow-recipe-screen/NOTES.md
