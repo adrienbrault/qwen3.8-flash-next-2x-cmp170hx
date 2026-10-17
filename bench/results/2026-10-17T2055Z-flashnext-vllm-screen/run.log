@@ -1,0 +1,19 @@
+[2026-10-17T20:59:24Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r1: up in 160 s; VRAM 54442 MiB 60424 MiB ; RAM used 16 GiB
+[2026-10-17T20:59:29Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r1 quality: dense 491275 positions in 239 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r1 quality: depth 275 records in 278 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r1 quality: decode 90 chunks in 116 s
+[2026-10-17T21:12:58Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1: retention interval -> 832 (scheduler block of this arm), rebooting
+[2026-10-17T21:16:13Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1: up in 160 s; VRAM 55242 MiB 61424 MiB ; RAM used 16 GiB
+[2026-10-17T21:16:18Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T21:16:30Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1: greedy identity: 2/8 identical, differ: ['0', '1', '3', '5', '6', '7'] (vs pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r1)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1 quality: dense 491275 positions in 226 s
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1 quality: depth 275 records in 207 s
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1 quality: decode 90 chunks in 108 s
+[2026-10-17T21:28:16Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r2: up in 160 s; VRAM 54442 MiB 60424 MiB ; RAM used 16 GiB
+[2026-10-17T21:28:21Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r2: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T21:28:33Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r2: greedy identity: 5/8 identical, differ: ['0', '1', '3'] (vs pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r1)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r2 quality: dense 491275 positions in 239 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r2 quality: depth 275 records in 278 s
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r2 quality: decode 90 chunks in 117 s
+[2026-10-17T21:39:12Z] done

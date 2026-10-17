@@ -1,0 +1,28 @@
+Selected benchmark fields for the active dataset extracted from source logs; no host paths or request identifiers.
+No configured warm-up requests; logs also record an initial single-prompt test.
+Historical requests did not suppress EOS. Thinking follows the checkpoint chat-template default.
+
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r1-c1: seed=55853, num_prompts=6, dataset_name='custom', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r1-c4: seed=55853, num_prompts=16, dataset_name='custom', max_concurrency=4, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r1-c8: seed=55853, num_prompts=40, dataset_name='custom', max_concurrency=8, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r1-prefill8k: seed=55857, num_prompts=4, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=8192, random_output_len=1
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r2-c1: seed=60175, num_prompts=6, dataset_name='custom', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r2-c4: seed=60175, num_prompts=16, dataset_name='custom', max_concurrency=4, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r2-c8: seed=60175, num_prompts=40, dataset_name='custom', max_concurrency=8, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-r2-prefill8k: seed=60179, num_prompts=4, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=8192, random_output_len=1
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1-c1: seed=61961, num_prompts=6, dataset_name='custom', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1-c4: seed=61961, num_prompts=16, dataset_name='custom', max_concurrency=4, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1-c8: seed=61961, num_prompts=40, dataset_name='custom', max_concurrency=8, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1-prefill8k: seed=61965, num_prompts=4, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=8192, random_output_len=1
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2-c1: seed=47698, num_prompts=6, dataset_name='custom', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2-c4: seed=47698, num_prompts=16, dataset_name='custom', max_concurrency=4, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2-c8: seed=47698, num_prompts=40, dataset_name='custom', max_concurrency=8, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2-prefill8k: seed=47702, num_prompts=4, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=8192, random_output_len=1
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1-c1: seed=81098, num_prompts=6, dataset_name='custom', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1-c4: seed=81098, num_prompts=16, dataset_name='custom', max_concurrency=4, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1-c8: seed=81098, num_prompts=40, dataset_name='custom', max_concurrency=8, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1-prefill8k: seed=81102, num_prompts=4, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=8192, random_output_len=1
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2-c1: seed=14255, num_prompts=6, dataset_name='custom', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2-c4: seed=14255, num_prompts=16, dataset_name='custom', max_concurrency=4, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2-c8: seed=14255, num_prompts=40, dataset_name='custom', max_concurrency=8, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2-prefill8k: seed=14259, num_prompts=4, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=8192, random_output_len=1
