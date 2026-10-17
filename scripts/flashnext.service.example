@@ -1,0 +1,21 @@
+# Replace @REPO_DIR@ and @USER@ with the checkout path and a Docker-enabled user.
+[Unit]
+Description=Qwen3.8-Flash-Next vLLM on two CMP 170HX cards
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@USER@
+WorkingDirectory=@REPO_DIR@
+EnvironmentFile=/etc/flashnext/flashnext.env
+ExecStartPre=-/usr/bin/docker rm -f qwen38-flash-next
+ExecStart=/bin/bash @REPO_DIR@/scripts/serve.sh
+ExecStop=/usr/bin/docker stop -t 60 qwen38-flash-next
+Restart=on-failure
+RestartSec=30
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,42 @@
+{
+  "date": "20261016-194638",
+  "endpoint_type": "openai-chat",
+  "backend": "openai-chat",
+  "label": null,
+  "model_id": "flashnext",
+  "tokenizer_id": "<MODEL_DIR>",
+  "num_prompts": 1,
+  "request_rate": "inf",
+  "burstiness": 1.0,
+  "max_concurrency": 1,
+  "duration": 23.400630629999796,
+  "completed": 1,
+  "failed": 0,
+  "total_input_tokens": 127028,
+  "total_output_tokens": 1,
+  "request_throughput": 0.04273389105667913,
+  "request_goodput": null,
+  "output_throughput": 0.04273389105667913,
+  "total_token_throughput": 5428.443447038893,
+  "latencies": [
+    23.400264245006838
+  ],
+  "queue_times": [
+    4.8260000767186284e-05
+  ],
+  "max_output_tokens_per_s": 2.0,
+  "max_concurrent_requests": 1,
+  "rtfx": 0.0,
+  "mean_ttft_ms": 23400.241734998417,
+  "median_ttft_ms": 23400.241734998417,
+  "std_ttft_ms": 0.0,
+  "p99_ttft_ms": 23400.241734998417,
+  "mean_tpot_ms": 0.0,
+  "median_tpot_ms": 0.0,
+  "std_tpot_ms": 0.0,
+  "p99_tpot_ms": 0.0,
+  "mean_itl_ms": 0.022510008420795202,
+  "median_itl_ms": 0.022510008420795202,
+  "std_itl_ms": 0.0,
+  "p99_itl_ms": 0.022510008420795202
+}

@@ -1,0 +1,55 @@
+[2026-10-17T00:22:35Z] pp2-s32-kv20-pc4-pleearly-fuse-cand-s1: up in 151 s; VRAM 54548 MiB 60936 MiB ; RAM used 14 GiB
+[2026-10-17T00:22:40Z] pp2-s32-kv20-pc4-pleearly-fuse-cand-s1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+120 prompts
+pp2-s32-kv20-pc4-pleearly-fuse-cand-s1       c1: ok 6/6  out   121.0 tok/s  per-stream  126.4 tok/s  TTFT     189 ms  in 758 out 3072 tok
+pp2-s32-kv20-pc4-pleearly-fuse-cand-s1       c4: ok 16/16  out   278.6 tok/s  per-stream   74.0 tok/s  TTFT     257 ms  in 2032 out 8192 tok
+pp2-s32-kv20-pc4-pleearly-fuse-cand-s1       c8: ok 40/40  out   417.5 tok/s  per-stream   56.0 tok/s  TTFT     293 ms  in 5019 out 20480 tok
+pp2-s32-kv20-pc4-pleearly-fuse-cand-s1 probe       code: median  186.4 tok/s  (min 181.9 max 193.4, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-cand-s1 probe structured: median  189.9 tok/s  (min 173.7 max 203.4, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-cand-s1 probe      prose: median  131.8 tok/s  (min 121.2 max 141.9, median 400 tokens, 4 requests)
+[2026-10-17T00:28:11Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s1: up in 150 s; VRAM 54548 MiB 60936 MiB ; RAM used 14 GiB
+[2026-10-17T00:28:16Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T00:28:29Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s1: greedy identity: 3/8 identical, differ: ['1', '2', '3', '6', '7'] (vs pp2-s32-kv20-pc4-pleearly-fuse-cand-s1)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s1       c1: ok 6/6  out   127.9 tok/s  per-stream  134.2 tok/s  TTFT     193 ms  in 758 out 3072 tok
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s1       c4: ok 16/16  out   333.9 tok/s  per-stream   89.4 tok/s  TTFT     270 ms  in 2032 out 8192 tok
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s1       c8: ok 40/40  out   491.9 tok/s  per-stream   65.8 tok/s  TTFT     288 ms  in 5019 out 20480 tok
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s1 probe       code: median  207.4 tok/s  (min 202.0 max 213.2, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s1 probe structured: median  209.5 tok/s  (min 194.0 max 220.5, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s1 probe      prose: median  149.0 tok/s  (min 130.8 max 156.2, median 400 tokens, 4 requests)
+[2026-10-17T00:33:35Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s1: up in 156 s; VRAM 54666 MiB 61066 MiB ; RAM used 14 GiB
+[2026-10-17T00:33:39Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T00:33:52Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s1: greedy identity: 2/8 identical, differ: ['1', '2', '3', '5', '6', '7'] (vs pp2-s32-kv20-pc4-pleearly-fuse-cand-s1)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s1       c1: ok 6/6  out   128.7 tok/s  per-stream  135.0 tok/s  TTFT     193 ms  in 758 out 3072 tok
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s1       c4: ok 16/16  out   341.9 tok/s  per-stream   91.8 tok/s  TTFT     280 ms  in 2032 out 8192 tok
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s1       c8: ok 40/40  out   506.4 tok/s  per-stream   66.9 tok/s  TTFT     291 ms  in 5019 out 20480 tok
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s1 probe       code: median  203.6 tok/s  (min 199.8 max 212.2, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s1 probe structured: median  210.7 tok/s  (min 195.3 max 222.1, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s1 probe      prose: median  145.2 tok/s  (min 130.6 max 157.7, median 400 tokens, 4 requests)
+[2026-10-17T00:38:51Z] pp2-s32-kv20-pc4-pleearly-fuse-cand-s2: up in 150 s; VRAM 54548 MiB 60936 MiB ; RAM used 14 GiB
+[2026-10-17T00:38:56Z] pp2-s32-kv20-pc4-pleearly-fuse-cand-s2: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T00:39:10Z] pp2-s32-kv20-pc4-pleearly-fuse-cand-s2: greedy identity: 2/8 identical, differ: ['0', '1', '2', '3', '6', '7'] (vs pp2-s32-kv20-pc4-pleearly-fuse-cand-s1)
+pp2-s32-kv20-pc4-pleearly-fuse-cand-s2       c1: ok 6/6  out   115.7 tok/s  per-stream  120.9 tok/s  TTFT     197 ms  in 758 out 3072 tok
+pp2-s32-kv20-pc4-pleearly-fuse-cand-s2       c4: ok 16/16  out   286.2 tok/s  per-stream   75.1 tok/s  TTFT     276 ms  in 2032 out 8192 tok
+pp2-s32-kv20-pc4-pleearly-fuse-cand-s2       c8: ok 40/40  out   420.3 tok/s  per-stream   55.8 tok/s  TTFT     298 ms  in 5019 out 20480 tok
+pp2-s32-kv20-pc4-pleearly-fuse-cand-s2 probe       code: median  186.5 tok/s  (min 178.1 max 193.5, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-cand-s2 probe structured: median  192.6 tok/s  (min 175.6 max 204.2, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-cand-s2 probe      prose: median  133.8 tok/s  (min 116.8 max 146.6, median 400 tokens, 4 requests)
+[2026-10-17T00:44:27Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s2: up in 151 s; VRAM 54548 MiB 60936 MiB ; RAM used 14 GiB
+[2026-10-17T00:44:31Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s2: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T00:44:45Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s2: greedy identity: 2/8 identical, differ: ['1', '2', '3', '5', '6', '7'] (vs pp2-s32-kv20-pc4-pleearly-fuse-cand-s1)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s2       c1: ok 6/6  out   129.4 tok/s  per-stream  135.7 tok/s  TTFT     190 ms  in 758 out 3072 tok
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s2       c4: ok 16/16  out   344.1 tok/s  per-stream   92.5 tok/s  TTFT     258 ms  in 2032 out 8192 tok
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s2       c8: ok 40/40  out   504.6 tok/s  per-stream   67.2 tok/s  TTFT     285 ms  in 5019 out 20480 tok
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s2 probe       code: median  204.7 tok/s  (min 200.4 max 210.7, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s2 probe structured: median  208.8 tok/s  (min 196.9 max 221.4, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-cand-s2 probe      prose: median  144.3 tok/s  (min 135.7 max 161.6, median 400 tokens, 4 requests)
+[2026-10-17T00:49:43Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s2: up in 150 s; VRAM 54666 MiB 61066 MiB ; RAM used 14 GiB
+[2026-10-17T00:49:48Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s2: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T00:50:01Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s2: greedy identity: 2/8 identical, differ: ['0', '1', '2', '3', '5', '6'] (vs pp2-s32-kv20-pc4-pleearly-fuse-cand-s1)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s2       c1: ok 6/6  out   131.6 tok/s  per-stream  138.2 tok/s  TTFT     193 ms  in 758 out 3072 tok
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s2       c4: ok 16/16  out   337.4 tok/s  per-stream   90.9 tok/s  TTFT     254 ms  in 2032 out 8192 tok
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s2       c8: ok 40/40  out   499.4 tok/s  per-stream   66.1 tok/s  TTFT     294 ms  in 5019 out 20480 tok
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s2 probe       code: median  206.5 tok/s  (min 201.5 max 211.3, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s2 probe structured: median  209.7 tok/s  (min 197.3 max 221.9, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-sched2-dmtp-cand-s2 probe      prose: median  148.4 tok/s  (min 138.3 max 160.1, median 400 tokens, 4 requests)
+[2026-10-17T00:52:29Z] done
