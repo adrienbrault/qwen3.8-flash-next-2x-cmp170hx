@@ -17,14 +17,14 @@ The served decode policy (early PLE, decode fusions, native PLE row reads and ba
 
 The structured probe is [`decode_probe.py`](scripts/decode_probe.py): temperature zero, two prompts, two requests per prompt per boot; each figure is the boot’s median decode rate ([2026-10-17, T0020Z][r0020]).
 
-| chunk-cap prefill workload | random input tokens, before chat template | prompt-processing rate, tok/s | conditions and source |
+| prefill workload | random input tokens, before chat template | prompt-processing rate, tok/s | conditions and source |
 | --- | ---: | ---: | --- |
-| 8k | 8,192 | **5,463** (5,860 / 5,066) | cap 4; two boots, 12 prompts each; [2026-10-16 20:05 UTC, `2026-10-16T2005Z-flashnext-vllm-screen`][r2005] |
+| 8k | 8,192 | **5,529** (5,589 / 5,468) | served stack; two boots, 12 prompts each; [2026-10-17 08:15 UTC, `2026-10-17T0815Z-flashnext-vllm-screen`][r0815] |
 | 16k | 16,384 | **5,092** (5,215 / 4,968) | cap 4; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
 | 32k | 32,768 | **5,683** (5,508 / 5,858) | cap 4; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
-| 128k shape | 126,976 | **5,698** | cap 4; one prompt; [2026-10-16 19:29 UTC, `2026-10-16T1929Z-flashnext-vllm-screen`][r1929] |
+| 128k shape | 126,976 | **6,391** (6,142 / 6,639) | served stack; two boots, 3 prompts each; [2026-10-17, T0815Z][r0815] |
 
-These prefill screens used the chunk-cap runtime with pipeline parallelism, all experts on GPU, MTP 3, 32 sequences and 20 GiB KV per card; they measure the served chunk policy on that runtime. Prompt-processing rate is actual input tokens, including the chat template, divided by mean time to first token; requests run serially and ask for one output token ([2026-10-16, T1929Z/T2005Z][r2005]).
+The 8k and 128k rows were measured on the served image and configuration ([2026-10-17, T0815Z][r0815]); the same screen measured the chunk-cap-only configuration at 5,375 (8k) and 6,368 (128k) tok/s, so the decode changes leave prefill unchanged. The 16k and 32k rows come from the chunk-cap runtime before the decode changes, with pipeline parallelism, all experts on GPU, MTP 3, 32 sequences and 20 GiB KV per card ([2026-10-16, T2005Z][r2005]). Prompt-processing rate is actual input tokens, including the chat template, divided by mean time to first token; requests run serially and ask for one output token.
 
 ### Conditions
 
@@ -102,7 +102,7 @@ These rows use different checkpoint formats and runtime recipes; they do not iso
 
 The per-stream estimator is the reciprocal of mean time per output token, `1000 / mean_tpot_ms`; it is not a mean of per-request decode rates. The c8 total is the benchmark’s `output_throughput`, which includes first-token latency, request turnover and draining. The saved records do not contain the simultaneous-stream decode aggregate, so it is not reconstructed by multiplication. First-token latency stays in the raw JSON ([2026-10-17, T0020Z][r0020]).
 
-Prefill shapes ask for random input lengths 8,192, 16,384, 32,768 and 126,976 with one output token and concurrency one. Their default counts are 4, 2, 2 and 1; `PREFILL_REPS` multiplies those counts. Each invocation chooses a fresh seed; each prefill shape uses its own offset. The larger T2005Z run used `PREFILL_REPS=3`; these prefill figures were not remeasured on the final native-reader/balance image ([2026-10-16, T1929Z][r1929], [T2005Z][r2005]).
+Prefill shapes ask for random input lengths 8,192, 16,384, 32,768 and 126,976 with one output token and concurrency one. Their default counts are 4, 2, 2 and 1; `PREFILL_REPS` multiplies those counts. Each invocation chooses a fresh seed; each prefill shape uses its own offset. The larger T2005Z run used `PREFILL_REPS=3`; the 2026-10-17 T0815Z run used `PREFILL_REPS=3` on the served image for 8k and 128k ([2026-10-16, T1929Z][r1929], [T2005Z][r2005], [2026-10-17, T0815Z][r0815]).
 
 [`decode_probe.py`](scripts/decode_probe.py) uses thinking off, temperature zero and a 400-token limit. It measures code, structured text and prose separately, using server completion-token usage and the interval between the first and last content or reasoning events. Stream events can hold multiple tokens. [`known_answers.py`](scripts/known_answers.py) checks answer patterns and malformed text; [`greedy_ident.py`](scripts/greedy_ident.py) captures fixed greedy replies for inspection. Greedy equality is not a promotion gate because identical configurations also differ between boots ([2026-10-16, T2142Z][r2142]).
 
@@ -157,6 +157,7 @@ Original repository material is under [MIT](LICENSE). Runtime dependencies and w
 [r1131]: bench/results/2026-10-16T1131Z-flashnext-vllm-screen/NOTES.md
 [r1929]: bench/results/2026-10-16T1929Z-flashnext-vllm-screen/NOTES.md
 [r2005]: bench/results/2026-10-16T2005Z-flashnext-vllm-screen/NOTES.md
+[r0815]: bench/results/2026-10-17T0815Z-flashnext-vllm-screen/NOTES.md
 [r2142]: bench/results/2026-10-16T2142Z-flashnext-vllm-screen/NOTES.md
 [r2242]: bench/results/2026-10-16T2242Z-flashnext-vllm-screen/NOTES.md
 [r2312]: bench/results/2026-10-16T2312Z-morrow-recipe-screen/NOTES.md
