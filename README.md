@@ -1,39 +1,40 @@
 # Qwen3.8-Flash-Next on 2x CMP 170HX (vLLM)
 
-Serving configuration, image recipe, launcher, instruments and measurements for **Qwen3.8-Flash-Next on the 2x CMP 170HX box**: two NVIDIA CMP 170HX cards (GA100, `sm_80`), with 64 GB of memory per card after the memory unlock, PCIe Gen2 x4 links and no GPU peer-to-peer access. The engine is [adrienbrault/vllm, branch `adrien/dominik-4dca58f/170hx`][fork], built on [DominikBucko/qwen38-flash-next-2x3090][base] at `4dca58f`. The served policy since **2026-10-17 21:54 UTC** uses revision **`05e84f6`**, tagged `served/flashnext-170hx/2026-10-17-2`; this promotion changed policy on the image already served since 20:04 UTC, with no new engine code.
+Serving configuration, image recipe, launcher, instruments and measurements for **Qwen3.8-Flash-Next on the 2x CMP 170HX box**: two NVIDIA CMP 170HX cards (GA100, `sm_80`), with 64 GB of memory per card after the memory unlock, PCIe Gen2 x4 links and no GPU peer-to-peer access. The engine is [adrienbrault/vllm, branch `adrien/dominik-4dca58f/170hx`][fork], built on [DominikBucko/qwen38-flash-next-2x3090][base] at `4dca58f`. The served policy since **2026-10-18 01:14 UTC** uses revision **`067236d`**, tagged `served/flashnext-170hx/2026-10-18`, with INT8 target and MTP draft LM heads sharing one packed head.
 
-The checkpoint is [albucino/Qwen3.8-Flash-Next-W4A16-FP8PLE][model], served as `flashnext` on port `8022`. The policy uses pipeline parallelism across both cards, all experts resident on GPU, three MTP draft tokens, up to 32 sequences, a 131,072-token request window, BF16 recurrent state on both stages, and 21 GiB of BF16 KV cache per card. The shared logical KV pool holds **1,342,206 tokens** ([2026-10-17 20:08 UTC, `2026-10-17T2008Z-flashnext-vllm-screen`][r2008]). The FP8 PLE table is read from the checkpoint on host NVMe through an offload worker. This repository contains no model weights.
+The checkpoint is [albucino/Qwen3.8-Flash-Next-W4A16-FP8PLE][model], served as `flashnext` on port `8022`. The policy uses pipeline parallelism across both cards, all experts resident on GPU, three MTP draft tokens, up to 32 sequences, a 131,072-token request window, BF16 recurrent state on both stages, and 21.5 GiB of BF16 KV cache per card. The shared logical KV pool holds **1,373,693 tokens** ([2026-10-18 01:17 UTC, `2026-10-18T0117Z-served-check`][r0117]). The FP8 PLE table is read from the checkpoint on host NVMe through an offload worker. This repository contains no model weights.
 
 ## Numbers
 
-The served W8 + BF16-state policy was measured on 2026-10-17 20:08 UTC in [`2026-10-17T2008Z-flashnext-vllm-screen`][r2008] on the already served `05e84f6` image (historical image alias `:sm80`). The interleaved x2 order was W8 kv20, W8 + BF16 state kv20, W8 + BF16 state kv21, then the same order again. All arms use PP2, all experts on GPU, MTP 3, 32 sequence slots, BF16 KV, cap-4 prefill, early/native PLE, decode fusions, balanced pipeline cohorts, Marlin W4A16 MoE and per-output-channel INT8 GDN/QSA/output projections through Marlin W8A16. The served arm uses BF16 recurrent state on both stages and 21 GiB KV per card; the same-session W8 baseline uses FP32 recurrent state and 20 GiB KV. [`bench.sh`](scripts/bench.sh) supplies temperature-zero chat with thinking enabled; each boot’s per-stream estimator is `1000 / mean TPOT`, a reciprocal of a mean. Bold figures below are arithmetic means of the printed boot figures, with both boots in parentheses. The c8 figure is the secondary wall-time aggregate: completion tokens divided by benchmark duration.
+The served `067236d` policy was measured through the live API on 2026-10-18 01:17 UTC in [`2026-10-18T0117Z-served-check`][r0117], after the 01:14 UTC promotion. It uses PP2, all experts on GPU, MTP 3, 32 sequence slots, BF16 recurrent state on both stages, 21.5 GiB BF16 KV per card, cap-4 prefill, early/native PLE, decode fusions, balanced pipeline cohorts, Marlin W4A16 MoE, and per-output-channel INT8 GDN/QSA/output projections plus a shared target/draft head through Marlin W8A16. The served-check wrapper uses the `bench.sh` chat shapes and `decode_probe.py`. Chat is temperature zero with thinking enabled; per-stream decode is `1000 / mean TPOT`, a reciprocal of a mean. This is one served boot; the c8 metric is completion tokens divided by benchmark duration, a secondary wall-time aggregate.
 
-| workload | concurrent requests | output tokens per request | metric, tok/s | served W8 + BF16 state kv21 | same-session W8 kv20 | source |
-| --- | ---: | ---: | --- | ---: | ---: | --- |
-| thinking-on prose | 1 | 512 | per-stream decode | **155.5** (154.5 / 156.4) | 153.9 (152.6 / 155.1) | [2026-10-17, T2008Z][r2008] |
-| thinking-on prose | 4 | 512 limit; see conditions | per-stream decode | **101.9** (104.0 / 99.7) | 99.4 (100.2 / 98.6) | [2026-10-17, T2008Z][r2008] |
-| thinking-on mixed prose/code | 8 | 512 | secondary wall-time aggregate | **558.7** (568.5 / 548.9) | 545.4 (549.6 / 541.2) | [2026-10-17, T2008Z][r2008] |
-| thinking-off structured probe | 1 | 400-token limit; median 400 | per-stream decode | **233.9** (233.5 / 234.3) | 230.8 (231.0 / 230.6) | [2026-10-17, T2008Z][r2008] |
+| workload | concurrent requests | output tokens per request | metric | served rate, tok/s | source |
+| --- | ---: | ---: | --- | ---: | --- |
+| thinking-on prose | 1 | 512 | per-stream decode | **159.0** | [2026-10-18, T0117Z][r0117] |
+| thinking-on prose | 4 | 512 | per-stream decode | **105.9** | [2026-10-18, T0117Z][r0117] |
+| thinking-on mixed prose/code | 8 | 512 | secondary wall-time aggregate | **565.3** | [2026-10-18, T0117Z][r0117] |
+| thinking-off code probe | 1 | 400-token limit; median 400 | median per-stream decode | **237.4** | [2026-10-18, T0117Z][r0117] |
+| thinking-off structured probe | 1 | 400-token limit; median 400 | median per-stream decode | **240.1** | [2026-10-18, T0117Z][r0117] |
+| thinking-off prose probe | 1 | 400-token limit; median 400 | median per-stream decode | **171.5** | [2026-10-18, T0117Z][r0117] |
 
-The structured probe is [`decode_probe.py`](scripts/decode_probe.py), temperature zero, two prompts and two requests per prompt per boot; each boot figure is the median decode rate. Chat mean time to first token is separate from decode: served kv21 c1 188 / 185 ms, c4 260 / 263 ms, c8 281 / 285 ms; W8 kv20 c1 192 / 191 ms, c4 257 / 251 ms, c8 284 / 282 ms ([2026-10-17, T2008Z][r2008]).
+The thinking-off probes use temperature zero, two prompts and two requests per prompt per text kind, server completion-token usage and client stream-event times. Chat mean time to first token is separate from decode: c1 191 ms, c4 274 ms and c8 282 ms ([2026-10-18, T0117Z][r0117]). The saved records do not contain a simultaneous-stream decode aggregate.
 
-The BF16-state kv20 arm has the same numerics as kv21 and less KV capacity; KV size cannot change decode. Pooling all four BF16-state boots gives c1 **158.5 tok/s** (+3.0 %), c4 **100.9 tok/s** (+1.5 %), c8 **563.4 tok/s** (+3.3 %, secondary wall-time aggregate) and structured probe **233.8 tok/s** (+1.3 %) against the two W8 kv20 boots with the workloads above. C1 boot rates span 154.5–165.1 tok/s, with sample standard deviation about 3 % of the mean; the kv20/kv21 split does not isolate a decode effect of KV capacity ([2026-10-17, T2008Z][r2008]).
+The head effect was measured separately in the interleaved x2 screen [2026-10-17 23:12 UTC, `2026-10-17T2312Z-flashnext-vllm-screen`][rhead2312]. Both control and candidate used the same candidate image, BF16 recurrent state and 21 GiB KV per card; the control retained BF16 heads. With the same temperature-zero workloads and output limits above, adding both INT8 heads changed c1 per-stream decode by -0.1 %, c4 by +2.9 %, c8 secondary wall-time aggregate by -0.8 % and the structured probe by +4.3 %. The 8k prefill rate fell 3.2 % with four serial prompts per boot. Both boot figures and spread are retained in the round notes; the live served check is not the control for these percentages.
 
 | prefill workload | random input tokens, before chat template | prompt-processing rate, tok/s | measured configuration and source |
 | --- | ---: | ---: | --- |
-| 8k | 8,192 | **4,208** (4,181 / 4,235) | served W8 + BF16 state kv21; two boots, 4 prompts each; same-session W8 kv20 4,278 (4,252 / 4,303); [2026-10-17 20:08 UTC, `2026-10-17T2008Z-flashnext-vllm-screen`][r2008] |
-| 8k, earlier W8 | 8,192 | **4,651** (4,472 / 4,830) | W8, FP32 recurrent state, 20 GiB KV; two boots, 4 prompts each; same-session pre-W8 base 4,440 (4,429 / 4,451); [2026-10-17 17:41 UTC, `2026-10-17T1741Z-flashnext-vllm-screen`][r1741] |
-| 16k | 16,384 | **5,092** (5,215 / 4,968) | cap 4, Humming MoE, W8 disabled, before the decode changes; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
-| 32k | 32,768 | **5,683** (5,508 / 5,858) | cap 4, Humming MoE, W8 disabled, before the decode changes; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
-| 128k shape | 126,976 | **5,718** (5,496 / 6,301 / 5,589 / 5,484) | Marlin MoE with early/native PLE, fusions and PP balance, W8 disabled; four boots, 3 prompts each; [2026-10-17 11:13 and 11:34 UTC, `2026-10-17T1134Z-flashnext-vllm-screen`][r1134] |
+| 8k, stack before INT8 heads | 8,192 | **4,523** (4,175 / 4,871) | W8 GDN/QSA/output + BF16 state, BF16 heads, 21 GiB KV; two boots, 12 prompts each; same-session Marlin-only 4,728 (4,550 / 4,906); [2026-10-17 22:02 UTC, `2026-10-17T2202Z-flashnext-vllm-screen`][r2202] |
+| 128k shape, stack before INT8 heads | 126,976 | **5,455** (5,153 / 5,757) | same stack; two boots, 3 prompts each; same-session Marlin-only 5,479 (5,419 / 5,539); [2026-10-17 22:02 UTC, `2026-10-17T2202Z-flashnext-vllm-screen`][r2202] |
+| 16k, earlier configuration | 16,384 | **5,092** (5,215 / 4,968) | cap 4, Humming MoE, W8 disabled, FP32 recurrent state, 20 GiB KV, before the decode changes; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
+| 32k, earlier configuration | 32,768 | **5,683** (5,508 / 5,858) | same earlier Humming configuration; two boots, 6 prompts each; [2026-10-16, T2005Z][r2005] |
 
-The 16k, 32k and 128k shapes have not been remeasured with W8 or the BF16-state policy. Their common policy was PP2, all experts on GPU, MTP 3, 32 sequences, FP32 recurrent state and 20 GiB KV per card. Prompt-processing rate is actual input tokens including the chat template, divided by mean time to first token; requests run serially at temperature zero with one output token. Both W8 8k screens use 4 prompts per boot, fewer than the 12-prompt Marlin measurements now in [history](docs/HISTORY.md#marlin-before-w8). Pooled BF16-state 8k prefill is 4,212 tok/s across kv20 and kv21, 1.5 % below same-session W8 kv20 ([2026-10-17, T2008Z][r2008]); the earlier screen does not isolate a W8 prefill effect.
+Prefill is serial at concurrency one, temperature zero, with one output token. The rate divides actual input tokens including the chat template by mean time to first token; table means average the printed boot rates. In T2202Z the Marlin-only arm used FP32 recurrent state, no dense W8 and 20 GiB KV; the stack used BF16 recurrent state, W8 GDN/QSA/output and 21 GiB KV. Both used the same `05e84f6` image, PP2, all experts on GPU, MTP 3, 32 slots, cap-4 prefill and the decode changes. Stack rates were 4.3 % lower at 8k and 0.4 % lower at 128k, with boot ranges of 4,175–4,871 and 5,153–5,757 tok/s respectively ([2026-10-17, T2202Z][r2202]). These rows do not measure the later INT8-head, 21.5 GiB served policy. The 16k and 32k shapes have not been remeasured on the current stack.
 
 ### Conditions
 
-Decode used short natural prompts and the chat template; request counts were 6 / 16 / 40 at concurrency 1 / 4 / 8. All six boots completed every request without failures. Both served-arm boots recorded 3,072 / 8,192 / 20,480 output tokens, establishing 512 tokens per chat request. W8 kv20 r2 c4 recorded 8,186 tokens, six short of the requested total; the retained summary does not give individual lengths. Historical invocations had EOS suppression disabled. Prefill used random tokens with distinct invocation seeds and no configured warm-up requests; the archive retains neither a prefix-cache hit counter nor a host page-cache warm-up record ([2026-10-17, T2008Z][r2008]). The broader recipe measurement profile was SM offset +150, HBM NDIV 70 and a 175 W cap per card, as recorded in the [2026-10-16 recipe screen][r0833] and the [all-GPU screen][r0956]. Both boot figures are shown; method details are [below](#how-the-numbers-are-measured).
+The live chat check completed 6 / 16 / 40 requests at concurrency 1 / 4 / 8 without failures, returning 3,072 / 8,192 / 20,480 output tokens: every request reached 512 tokens. Its source CLI logs record EOS suppression disabled and no configured warm-up requests. Probe output medians were 400 tokens for each text kind; individual lengths were not retained. The prefill screens used fresh invocation seeds and separate shape seeds, recorded in the archived workload fields; the retained records provide neither prefix-cache hit counters nor a host page-cache warm-up record ([2026-10-18, T0117Z][r0117]; [2026-10-17, T2202Z][r2202], [T2312Z][rhead2312]). The broader recipe measurement profile was SM offset +150, HBM NDIV 70 and a 175 W cap per card, as recorded in the [2026-10-16 recipe screen][r0833] and the [all-GPU screen][r0956]. Method details are [below](#how-the-numbers-are-measured).
 
-Known-answer checks passed 20/20 on every boot of [2026-10-17, T2008Z][r2008] and quality screens [T1803Z][r1803], [T1849Z][r1849] and [T2055Z][r2055].
+Known-answer checks passed 20/20 on each boot of the [head screen, T2312Z][rhead2312], [r4, T0006Z][r0006] and [headroom screen, T0053Z][r0053], and on the promoted boot recorded by the [served check, T0117Z][r0117]. The earlier stack and quality records remain in [T2008Z][r2008], [r2, T1849Z][r1849] and [r3, T2055Z][r2055].
 
 ### Quality
 
@@ -53,7 +54,7 @@ The table follows [`GATE.txt`](bench/results/2026-10-17T1849Z-flashnext-vllm-scr
 
 Quality gate r3 ([2026-10-17 20:55 UTC, `2026-10-17T2055Z-flashnext-vllm-screen`][r2055]) applied the r2 bars to W8 + BF16 recurrent state + 21 GiB KV. REF is W8 with FP32 recurrent state and 20 GiB KV; NULL is that W8 configuration rebooted. The same quality instruments at concurrency one and temperature zero recorded 491,275 dense positions, 275 depth positions including 175 in nominal bins >= 64k, and 90 greedy chunks with a 128-token limit. Known answers passed 20/20 on all three boots. The owner accepted the numerical change and served the stack at 21:54 UTC on the same engine revision.
 
-| metric vs W8 REF, 2026-10-17 T2055Z | NULL W8 reboot | served W8 + BF16 state kv21 | r3 bar, retained from r2 |
+| metric vs W8 REF, 2026-10-17 T2055Z | NULL W8 reboot | prior W8 + BF16 state kv21 | r3 bar, retained from r2 |
 | --- | ---: | ---: | --- |
 | truncated KL mean | 0.0060 | 0.0072 | diagnostic |
 | corpus PPL delta | -0.285 % | +0.013 % | <= max(2 × abs(NULL), 0.5 %) = 0.5703 % |
@@ -65,9 +66,23 @@ Quality gate r3 ([2026-10-17 20:55 UTC, `2026-10-17T2055Z-flashnext-vllm-screen`
 
 The r3 table follows [`GATE.txt`](bench/results/2026-10-17T2055Z-flashnext-vllm-screen/GATE.txt). The recorded sample counts and passing bars do not establish numerical equivalence; KL omits top-20 support misses, and greedy agreement includes each chunk’s actual generated length.
 
+Quality gate r4 ([2026-10-18 00:06 UTC, `2026-10-18T0006Z-flashnext-vllm-screen`][r0006]) retained the r2 bars and compared INT8 target/draft heads against the W8 + BF16-state stack with BF16 heads. REF and NULL used that prior stack on the candidate image; NULL rebooted REF. All arms used 21 GiB KV per card, concurrency one and temperature zero. Dense teacher forcing recorded 491,275 positions across 240 documents with top-20 logprobs; depth recorded 275 positions including 175 in nominal bins >= 64k; greedy generations used a 128-token limit over 60 cold and 30 padded-context chunks. Known answers passed 20/20 on all three boots.
+
+| metric vs stack REF, 2026-10-18 T0006Z | NULL stack reboot | INT8 target + draft heads | r4 bar, retained from r2 |
+| --- | ---: | ---: | --- |
+| truncated KL mean | 0.0062 | 0.0066 | diagnostic |
+| corpus PPL delta | -0.240 % | -0.356 % | <= max(2 × abs(NULL), 0.5 %) = 0.5 % |
+| top-1 agreement | 96.08 % | 95.88 % | diagnostic |
+| top-1 flips, REF p1 > 0.99 | 0.020 % | 0.027 % | <= NULL + 0.10 percentage points = 0.1201 % |
+| depth >= 64k flips | 7/175 | 5/175; p = 0.8104 | one-sided Fisher p >= 0.05 vs NULL |
+| fully agreeing greedy chunks | 31/90 (20/60 cold + 11/30 padded) | 29/90 (21/60 + 8/30); p = 0.4372 | one-sided Fisher p >= 0.05 for divergence vs NULL |
+| verdict | reference noise | PASS | all four bars |
+
+The r4 table follows [`GATE.txt`](bench/results/2026-10-18T0006Z-flashnext-vllm-screen/GATE.txt). These samples and passing bars do not establish numerical equivalence; KL omits top-20 support misses, and greedy agreement includes generated length. The owner accepted the head-precision change after r4 and the separate KV headroom screen. The 21.5 GiB boot is the served configuration, while r4 tested 21 GiB and the headroom screen tested 22 and 23 GiB.
+
 ## Served configuration
 
-The served state since 2026-10-17 21:54 UTC uses [`scripts/serving.env`](scripts/serving.env), the same `05e84f6` image built by [`scripts/build.sh`](scripts/build.sh), and the tag `served/flashnext-170hx/2026-10-17-2`. Stack decode, 8k prefill and KV-capacity evidence is [T2008Z][r2008]; quality evidence is [r3, T2055Z][r2055], following the W8 [r2, T1849Z][r1849] gate. The chunk-cap policy originates in [2026-10-16, T2005Z][r2005]; BF16 recurrent state changes its scheduler alignment from 1,600 to 832 tokens. Host paths, image selection, bind address, port and model alias are variables in [`host.env.example`](scripts/host.env.example).
+The served state since 2026-10-18 01:14 UTC uses [`scripts/serving.env`](scripts/serving.env), revision `067236d` built by [`scripts/build.sh`](scripts/build.sh), and tag `served/flashnext-170hx/2026-10-18`. Decode and pool capacity are recorded in [T0117Z][r0117]; the head comparison is [T2312Z][rhead2312] and quality evidence is [r4, T0006Z][r0006]. The headroom screen [T0053Z][r0053] recorded card-1 peaks of 63,666 MiB at 22 GiB KV (about 1.87 GB free) and 64,726 MiB at 23 GiB (about 0.8 GB free) during c8 and long-prefill workloads. The chosen 21.5 GiB spends the 482 MiB freed by the shared INT8 heads while retaining the earlier headroom; its boot is the served configuration, not an arm of that headroom screen. The chunk-cap policy originates in [2026-10-16, T2005Z][r2005]; BF16 recurrent state changes scheduler alignment from 1,600 to 832 tokens. Host paths, image selection, bind address, port and model alias are variables in [`host.env.example`](scripts/host.env.example).
 
 | variable | value | purpose |
 | --- | --- | --- |
@@ -80,7 +95,7 @@ The served state since 2026-10-17 21:54 UTC uses [`scripts/serving.env`](scripts
 | `HOST_RESERVE_GIB` | `8` | Reserve host memory outside the runtime budget. |
 | `MAX_MODEL_LEN` | `131072` | Maximum request window. |
 | `MAX_NUM_SEQS` | `32` | Scheduler sequence limit. |
-| `KV_CACHE_MEMORY_BYTES` | `22548578304` | Explicit KV budget of 21 GiB per card. |
+| `KV_CACHE_MEMORY_BYTES` | `23085449216` | Explicit KV budget of 21.5 GiB per card; shared logical pool 1,373,693 tokens ([2026-10-18, T0117Z][r0117]). |
 | `MAX_NUM_BATCHED_TOKENS` | `8192` | Scheduler token budget; alignment determines actual chunks. |
 | `MTP_DEPTH` | `3` | Fixed draft depth. |
 | `QWEN38_PLE_MMAP` | `1` | Read PLE rows from the host-backed checkpoint. |
@@ -93,8 +108,8 @@ The served state since 2026-10-17 21:54 UTC uses [`scripts/serving.env`](scripts
 | `QWEN38_FUSE_QSA_ZEROFILL` | `1` | Fuse QSA zero-fill work. |
 | `QWEN38_PLE_FAST` | `1` | Native FP8 lookup with nonblocking reads and cold-row I/O workers. |
 | `QWEN38_PP_BALANCE` | `1` | Balance decode cohorts between pipeline phases. |
-| `QWEN38_W8_DENSE` | `int8` | Quantize 48 dense projections per stage at load and run them through Marlin W8A16; changes numerics. |
-| `QWEN38_W8_SCOPE` | `gdn,qsa,out` | Quantize GDN/QSA/output projections; indexer, router, gates/control, HC, shared experts, PLE, heads and MTP drafter stay BF16. |
+| `QWEN38_W8_DENSE` | `int8` | Quantize 48 dense projections per stage and the shared target/draft head at load; run through Marlin W8A16; changes numerics. |
+| `QWEN38_W8_SCOPE` | `gdn,qsa,out,head,draft_head` | Quantize GDN/QSA/output projections and target/draft LM heads, sharing one packed head; indexer, router, gates/control, HC, shared experts, PLE and draft backbone stay BF16. |
 | `QWEN38_W8_GROUP_SIZE` | `-1` | Per-output-channel INT8 scales. |
 | `QWEN38_DYNAMIC_MTP_GRAPHS` | `0` | Batch-size draft scheduling is disabled in the served policy. |
 | `QWEN38_STREAM_GROUP` | `80` | Retained runtime expert-stream grouping. |
@@ -119,8 +134,9 @@ The [public fork][fork] carries the runtime changes on top of the [DominikBucko 
 | PLE offload | Replace the bounded request queue, attach an input-ready event to each request, keep the offload worker independent of the decoder partition, forward the partition setting, and honor the worker thread setting. | [2026-10-16, T0956Z][r0956]; [gotchas](docs/GOTCHAS.md) |
 | Prefill chunk cap | Bound each prompt’s uncached work so both pipeline stages can process parts of one prompt. | [2026-10-16, T1929Z][r1929] and [T2005Z][r2005] |
 | Decode | Submit PLE after input preparation; fuse sigmoid/multiply and QSA zero-fill, defer the shared add; use native FP8 PLE lookup with nonblocking cached reads and a thread pool for cold rows; spread decode cohorts across pipeline phases. | [2026-10-16, T2142Z][r2142], [T2335Z][r2335]; [2026-10-17, T0020Z][r0020] |
+| INT8 projections and heads | Quantize GDN/QSA/output projections and one target/draft shared LM head at load, then run Marlin W8A16; retain the BF16 draft backbone. | [2026-10-17, T1741Z][r1741], [T2312Z][rhead2312]; [2026-10-18, r4 T0006Z][r0006] |
 
-The runtime uses vLLM’s Marlin W8A16 kernels for W8 dense projections. The policy also selects BF16 recurrent state through `--mamba-ssm-cache-dtype bfloat16`; the 21:54 UTC promotion required no engine-code change ([2026-10-17, T2008Z][r2008], [T2055Z][r2055]).
+The runtime uses vLLM’s Marlin W8A16 kernels for per-output-channel INT8 GDN/QSA/output projections and the target and MTP draft LM heads. Both callers reuse one packed head; the draft backbone stays BF16. The policy selects BF16 recurrent state through `--mamba-ssm-cache-dtype bfloat16`. Dense W8 and state precision passed the earlier [r2][r1849] and [r3][r2055] gates; the heads passed [r4][r0006] before the 2026-10-18 01:14 UTC promotion.
 
 The runtime also includes CUDA-graph support for a batch-size draft schedule. The served policy keeps a fixed MTP depth; the schedule was screened but not promoted ([2026-10-17, T0020Z][r0020]). Attribution is in [`THIRD_PARTY.md`](THIRD_PARTY.md).
 
@@ -139,7 +155,7 @@ These rows use different checkpoint formats and runtime recipes; they do not iso
 
 [`bench.sh`](scripts/bench.sh) uses `vllm bench serve` against the chat endpoint. The decode shapes are `c1`, `c4`, `c8`, `c16`, `c24` and `c32`, with 6, 16, 40, 40, 72 and 96 requests respectively. `OUT` defaults to 512 tokens, temperature is zero and thinking uses the checkpoint’s default chat template. Earlier shapes use natural prose prompts; the larger shapes include code. The [2026-10-17 T1741Z run log][r1741] records the requested 512 output tokens per chat request without failures; the archived [T0020Z records][r0020] also returned 512 tokens per request. The current wrapper sets `--ignore-eos` explicitly; the archived records, rather than that wrapper change, establish the measured lengths.
 
-The per-stream estimator is the reciprocal of mean time per output token, `1000 / mean_tpot_ms`; it is not a mean of per-request decode rates. The c8 total is the benchmark’s `output_throughput`, which includes first-token latency, request turnover and draining. The saved records do not contain the simultaneous-stream decode aggregate, so it is not reconstructed by multiplication. First-token latency is reported separately in [Numbers](#numbers) and the [2026-10-17 T2008Z run log][r2008].
+The per-stream estimator is the reciprocal of mean time per output token, `1000 / mean_tpot_ms`; it is not a mean of per-request decode rates. The c8 total is the benchmark’s `output_throughput`, which includes first-token latency, request turnover and draining. The saved records do not contain the simultaneous-stream decode aggregate, so it is not reconstructed by multiplication. First-token latency is reported separately in [Numbers](#numbers) and the [2026-10-18 T0117Z run log][r0117].
 
 Prefill shapes ask for random input lengths 8,192, 16,384, 32,768 and 126,976 with one output token and concurrency one. Their default counts are 4, 2, 2 and 1; `PREFILL_REPS` multiplies those counts. Each invocation chooses a fresh seed; each prefill shape uses its own offset. The larger T2005Z run used `PREFILL_REPS=3`; the 2026-10-17 T0815Z run used `PREFILL_REPS=3` on the pre-Marlin image for 8k and 128k ([2026-10-16, T1929Z][r1929], [T2005Z][r2005], [2026-10-17, T0815Z][r0815]).
 
@@ -160,7 +176,7 @@ cp scripts/host.env.example scripts/host.env
 bash scripts/serve.sh
 ```
 
-The build wrapper clones the public runtime branch into `.runtime/vllm`, checks out `05e84f6` and builds its `docker/Dockerfile` as `qwen38-flash-next-170hx:05e84f6`. `SOURCE_DIR` and `IMAGE` can override the output locations. Existing runtime checkouts must be clean. The runtime recipe may resolve external base images and dependencies; the revision pin alone is not a byte-for-byte image guarantee. Build and GPU execution were not run during repository preparation.
+The build wrapper clones the public runtime branch into `.runtime/vllm`, checks out `067236d1958a27018eb9d35651cc1e8a822a2274` and builds its `docker/Dockerfile` as `qwen38-flash-next-170hx:067236d`. `SOURCE_DIR` and `IMAGE` can override the output locations. Existing runtime checkouts must be clean. The runtime recipe may resolve external base images and dependencies; the revision pin alone is not a byte-for-byte image guarantee. Build and GPU execution were not run during repository preparation.
 
 The launcher loads `host.env`, then `serving.env`, then an optional override file. `HOST_ENV` and `SERVING_ENV` can select other files. The sample host file leaves binding at the runtime’s loopback default; set `PUBLISH_ADDR` and provide `VLLM_API_KEY` through a private environment when exposing the API. All instruments accept `VLLM_API_KEY`.
 
@@ -213,3 +229,8 @@ Original repository material is under [MIT](LICENSE). Runtime dependencies and w
 [r1849]: bench/results/2026-10-17T1849Z-flashnext-vllm-screen/NOTES.md
 [r2008]: bench/results/2026-10-17T2008Z-flashnext-vllm-screen/NOTES.md
 [r2055]: bench/results/2026-10-17T2055Z-flashnext-vllm-screen/NOTES.md
+[r2202]: bench/results/2026-10-17T2202Z-flashnext-vllm-screen/NOTES.md
+[rhead2312]: bench/results/2026-10-17T2312Z-flashnext-vllm-screen/NOTES.md
+[r0006]: bench/results/2026-10-18T0006Z-flashnext-vllm-screen/NOTES.md
+[r0053]: bench/results/2026-10-18T0053Z-flashnext-vllm-screen/NOTES.md
+[r0117]: bench/results/2026-10-18T0117Z-served-check/NOTES.md

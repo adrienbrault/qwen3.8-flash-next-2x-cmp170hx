@@ -1,0 +1,35 @@
+[2026-10-17T22:05:38Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r1: up in 161 s; VRAM 54902 MiB 60898 MiB ; RAM used 15 GiB
+[2026-10-17T22:05:43Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+120 prompts
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r1 prefill128k: ok 3  prompt processing    5419 tok/s  (127028 tokens per prompt)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r1 prefill8k: ok 12  prompt processing    4550 tok/s  (8244 tokens per prompt)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r1 probe       code: median  204.1 tok/s  (min 200.3 max 213.4, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r1 probe structured: median  213.5 tok/s  (min 200.9 max 226.3, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r1 probe      prose: median  153.2 tok/s  (min 136.4 max 168.7, median 400 tokens, 4 requests)
+[2026-10-17T22:11:03Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1: retention interval -> 832 (scheduler block of this arm), rebooting
+[2026-10-17T22:14:18Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1: up in 161 s; VRAM 55242 MiB 61424 MiB ; RAM used 16 GiB
+[2026-10-17T22:14:22Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T22:14:34Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1: greedy identity: 1/8 identical, differ: ['0', '1', '2', '3', '5', '6', '7'] (vs pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r1)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1 prefill128k: ok 3  prompt processing    5153 tok/s  (127028 tokens per prompt)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1 prefill8k: ok 12  prompt processing    4175 tok/s  (8244 tokens per prompt)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1 probe       code: median  229.3 tok/s  (min 222.3 max 235.3, median 400 tokens, 4 requests)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1 probe structured: median  229.6 tok/s  (min 215.7 max 248.2, median 400 tokens, 4 requests)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1 probe      prose: median  156.7 tok/s  (min 146.1 max 168.0, median 400 tokens, 4 requests)
+[2026-10-17T22:19:45Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r2: up in 161 s; VRAM 54902 MiB 60896 MiB ; RAM used 16 GiB
+[2026-10-17T22:19:49Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r2: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T22:20:02Z] pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r2: greedy identity: 4/8 identical, differ: ['2', '3', '6', '7'] (vs pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r1)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r2 prefill128k: ok 3  prompt processing    5539 tok/s  (127028 tokens per prompt)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r2 prefill8k: ok 12  prompt processing    4906 tok/s  (8244 tokens per prompt)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r2 probe       code: median  209.9 tok/s  (min 200.7 max 214.1, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r2 probe structured: median  210.4 tok/s  (min 199.7 max 223.3, median 400 tokens, 4 requests)
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r2 probe      prose: median  146.7 tok/s  (min 137.1 max 163.6, median 400 tokens, 4 requests)
+[2026-10-17T22:25:06Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2: retention interval -> 832 (scheduler block of this arm), rebooting
+[2026-10-17T22:28:20Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2: up in 160 s; VRAM 55242 MiB 61424 MiB ; RAM used 16 GiB
+[2026-10-17T22:28:25Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-17T22:28:37Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2: greedy identity: 2/8 identical, differ: ['0', '1', '2', '3', '6', '7'] (vs pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r1)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2 prefill128k: ok 3  prompt processing    5757 tok/s  (127028 tokens per prompt)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2 prefill8k: ok 12  prompt processing    4871 tok/s  (8244 tokens per prompt)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2 probe       code: median  229.5 tok/s  (min 225.3 max 233.4, median 400 tokens, 4 requests)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2 probe structured: median  233.3 tok/s  (min 213.8 max 248.7, median 400 tokens, 4 requests)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2 probe      prose: median  160.6 tok/s  (min 146.5 max 176.3, median 400 tokens, 4 requests)
+[2026-10-17T22:30:56Z] done

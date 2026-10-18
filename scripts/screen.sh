@@ -4,7 +4,7 @@
 # Repeat the arm list for interleaved x2. SHAPES and PREFILL_REPS pass through to bench.sh.
 # Suffixes: -nomtp, -s8/-s16/-s24/-s32, -kvN, -mtpN, -mbtN, -pcN, -pletN,
 # -splitN, -lpA_B, -int8, -fp8, -schedN, -cand, -pleearly, -fuse, -plefast, -ppbal, -dmtp,
-# -marlin, -w8, -w8g128, -ssmbf16. QUALITY=1 runs quality probes instead of throughput.
+# -marlin, -w8, -w8g128, -w8h (target head), -w8hd (target + draft head), -ssmbf16. QUALITY=1 runs quality probes instead of throughput.
 set -euo pipefail
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
@@ -141,9 +141,14 @@ ENV
   [[ $a == *-fuse* ]] && printf '%s\n' 'QWEN38_FUSE_SIGMOID_MUL=1' 'QWEN38_DEFER_SHARED_ADD=1' 'QWEN38_FUSE_QSA_ZEROFILL=1' >> "$x"
   [[ $a =~ -pc([0-9]+)($|-) ]] && echo "QWEN38_PREFILL_CHUNKS=${BASH_REMATCH[1]}" >> "$x"
   [[ $a == *-marlin* ]] && echo 'EXTRA_VLLM_ARGS="--mamba-ssm-cache-dtype float32 --moe-backend marlin"' >> "$x"
-  if [[ $a =~ -w8(g128)?($|-) ]]; then
+  if [[ $a =~ -w8(g128|hd|h)?($|-) ]]; then
     printf '%s\n' 'QWEN38_W8_DENSE=int8' 'QWEN38_W8_SCOPE=gdn,qsa,out' 'QWEN38_W8_GROUP_SIZE=-1' >> "$x"
     [[ $a == *-w8g128* ]] && echo 'QWEN38_W8_GROUP_SIZE=128' >> "$x"
+    if [[ $a =~ -w8hd($|-) ]]; then
+      echo 'QWEN38_W8_SCOPE=gdn,qsa,out,head,draft_head' >> "$x"
+    elif [[ $a =~ -w8h($|-) ]]; then
+      echo 'QWEN38_W8_SCOPE=gdn,qsa,out,head' >> "$x"
+    fi
   fi
   [[ $a == *-ssmbf16* ]] && echo 'EXTRA_VLLM_ARGS="--mamba-ssm-cache-dtype bfloat16 --moe-backend marlin"' >> "$x"
   shapes=${SHAPES:-$shapes}

@@ -1,0 +1,3 @@
+arm,timestamp,index,temperature.gpu,temperature.memory,power.draw [W],power.limit [W],clocks.current.sm [MHz],utilization.gpu [%],memory.used [MiB],ecc.errors.corrected.volatile.total
+kv22,2026/10/18 01:02:44.112,1,52,63,99.59 W,175.00 W,1620 MHz,62 %,63666 MiB,0
+kv23,2026/10/18 01:10:12.642,1,46,59,38.65 W,175.00 W,1140 MHz,0 %,64726 MiB,0

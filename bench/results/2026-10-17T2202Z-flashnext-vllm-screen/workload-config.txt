@@ -1,0 +1,11 @@
+Selected active-dataset fields from the source CLI logs; host paths and request identifiers omitted.
+Thinking follows the checkpoint chat-template default. Historical requests did not suppress EOS.
+
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r1-prefill128k: seed=99948, num_prompts=3, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=126976, random_output_len=1
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r1-prefill8k: seed=99951, num_prompts=12, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=8192, random_output_len=1
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r2-prefill128k: seed=46485, num_prompts=3, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=126976, random_output_len=1
+pp2-s32-kv20-pc4-pleearly-fuse-plefast-ppbal-marlin-r2-prefill8k: seed=46488, num_prompts=12, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=8192, random_output_len=1
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1-prefill128k: seed=90827, num_prompts=3, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=126976, random_output_len=1
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r1-prefill8k: seed=90830, num_prompts=12, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=8192, random_output_len=1
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2-prefill128k: seed=15922, num_prompts=3, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=126976, random_output_len=1
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-r2-prefill8k: seed=15925, num_prompts=12, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=8192, random_output_len=1

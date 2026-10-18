@@ -1,0 +1,9 @@
+Selected active-dataset fields from the source CLI logs; host paths and request identifiers omitted.
+Thinking follows the checkpoint chat-template default. Historical requests did not suppress EOS.
+
+pp2-s32-kv22-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1-c8: seed=76029, num_prompts=40, dataset_name='custom', max_concurrency=8, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv22-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1-prefill128k: seed=76030, num_prompts=1, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=126976, random_output_len=1
+pp2-s32-kv22-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1-prefill8k: seed=76033, num_prompts=4, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=8192, random_output_len=1
+pp2-s32-kv23-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1-c8: seed=32744, num_prompts=40, dataset_name='custom', max_concurrency=8, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+pp2-s32-kv23-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1-prefill128k: seed=32745, num_prompts=1, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=126976, random_output_len=1
+pp2-s32-kv23-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1-prefill8k: seed=32748, num_prompts=4, dataset_name='random', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, random_input_len=8192, random_output_len=1

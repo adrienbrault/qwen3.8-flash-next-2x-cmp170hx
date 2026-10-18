@@ -1,0 +1,6 @@
+Selected active-dataset fields from the source CLI logs; host paths and request identifiers omitted.
+Thinking follows the checkpoint chat-template default. Historical requests did not suppress EOS.
+
+served-c1: seed=38215, num_prompts=6, dataset_name='custom', max_concurrency=1, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+served-c4: seed=38215, num_prompts=16, dataset_name='custom', max_concurrency=4, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512
+served-c8: seed=38215, num_prompts=40, dataset_name='custom', max_concurrency=8, temperature=0.0, ignore_eos=False, num_warmups=0, custom_output_len=512

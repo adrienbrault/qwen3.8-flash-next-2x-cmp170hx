@@ -1,0 +1,18 @@
+=== R156 fidelity compare: dense pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r1->pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1
+scored positions: 491,275  (ref-only skipped 0, arm-only skipped 0)
+overall top-1 agreement: 95.879%   (flips 20,244)
+corpus PPL  ref 3.0792  arm 3.0682   delta -0.356%   (n=491,275)
+truncated KL(ref||arm) over ref top-k: mean 0.006627  median 0.000965  (undefined at 430,436 positions — support miss)
+
+flip rate by REFERENCE confidence bucket (the meaningful axis):
+  bucket              n    flips      rate   95% CI
+  certain       218,516       58    0.027%   [0.021%, 0.034%]
+  confident      75,622      263    0.348%   [0.308%, 0.392%]
+  moderate      106,755    4,039    3.783%   [3.671%, 3.900%]
+  near-tie       90,382   15,884   17.574%   [17.328%, 17.824%]
+
+flip rate by position depth (compounding = rate rising with depth):
+    from-pos          n    flips      rate
+           0    491,275   20,244    4.121%
+
+wrote cmp-dense-pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1.json

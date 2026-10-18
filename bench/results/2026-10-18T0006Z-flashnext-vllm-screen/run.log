@@ -1,0 +1,21 @@
+[2026-10-18T00:09:50Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r1: retention interval -> 832 (scheduler block of this arm), rebooting
+[2026-10-18T00:13:05Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r1: up in 160 s; VRAM 55242 MiB 61424 MiB ; RAM used 16 GiB
+[2026-10-18T00:13:09Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r1 quality: dense 491275 positions in 227 s
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r1 quality: depth 275 records in 209 s
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r1 quality: decode 90 chunks in 109 s
+[2026-10-18T00:25:11Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1: retention interval -> 832 (scheduler block of this arm), rebooting
+[2026-10-18T00:28:26Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1: up in 161 s; VRAM 55242 MiB 60944 MiB ; RAM used 16 GiB
+[2026-10-18T00:28:30Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-18T00:28:41Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1: greedy identity: 2/8 identical, differ: ['0', '1', '3', '5', '6', '7'] (vs pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r1)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1 quality: dense 491275 positions in 226 s
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1 quality: depth 275 records in 208 s
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8hd-ssmbf16-cand-r1 quality: decode 90 chunks in 107 s
+[2026-10-18T00:40:28Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r2: retention interval -> 832 (scheduler block of this arm), rebooting
+[2026-10-18T00:43:43Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r2: up in 161 s; VRAM 55242 MiB 61424 MiB ; RAM used 16 GiB
+[2026-10-18T00:43:47Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r2: known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
+[2026-10-18T00:43:59Z] pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r2: greedy identity: 3/8 identical, differ: ['0', '1', '3', '5', '7'] (vs pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r1)
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r2 quality: dense 491275 positions in 226 s
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r2 quality: depth 275 records in 209 s
+pp2-s32-kv21-pc4-pleearly-fuse-plefast-ppbal-marlin-w8-ssmbf16-cand-r2 quality: decode 90 chunks in 108 s
+[2026-10-18T00:53:07Z] done

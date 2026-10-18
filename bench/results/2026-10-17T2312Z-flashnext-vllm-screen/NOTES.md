@@ -1,0 +1,27 @@
+# INT8 target and draft head screen, 2026-10-17 23:12 UTC
+
+The screen ran control, target-only INT8 head (`-w8h`), shared target/draft INT8 head (`-w8hd`), then repeated that order on the 2x CMP 170HX box. All arms used the same candidate image, historical alias `:cand` with source overlay identifier `7abc778b`, checkpoint `albucino/Qwen3.8-Flash-Next-W4A16-FP8PLE`, PP2, all experts on GPU, MTP 3, 32 sequence slots, cap-4 prefill, early/native PLE, decode fusions, balanced pipeline cohorts, Marlin W4A16 MoE, BF16 recurrent state and 21 GiB BF16 KV per card. All arms enabled per-output-channel INT8 GDN/QSA/output projections. The control had BF16 heads; `-w8h` added scope `head` and retained a BF16 draft copy; `-w8hd` added `head,draft_head` and reused one packed INT8 head. The draft backbone remained BF16. The KV pool was fixed at 1,342,206 tokens on every boot.
+
+`bench.sh` used temperature-zero thinking-on chat with 6 / 16 / 40 requests at concurrency 1 / 4 / 8 and a 512-token output limit. Each per-stream rate is `1000 / mean TPOT`, a reciprocal of a mean. The c8 metric is completion tokens divided by benchmark duration, a secondary wall-time aggregate. `decode_probe.py` used thinking off, temperature zero, two structured prompts and two requests per prompt at concurrency one, with a 400-token limit and a median output length of 400. Each probe figure is a median rate based on server token usage and client stream-event times; individual lengths were not retained. Prefill used four serial requests per boot at concurrency one, temperature zero, random input length 8,192 before the chat template and one output token; its rate divides mean actual input tokens by mean time to first token.
+
+| arm | c1 per-stream r1 / r2, tok/s | c4 per-stream r1 / r2, tok/s | c8 secondary wall-time aggregate r1 / r2, tok/s | structured probe r1 / r2, tok/s | 8k prefill r1 / r2, tok/s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| control, BF16 heads | 157.0 / 160.3 | 100.8 / 100.8 | 573.8 / 581.3 | 230.7 / 231.9 | 4,360 / 4,354 |
+| target INT8, BF16 draft copy | 156.9 / 154.9 | 104.4 / 103.2 | 561.1 / 571.9 | 238.3 / 237.5 | 4,221 / 4,191 |
+| shared target/draft INT8 | 157.2 / 159.7 | 104.9 / 102.6 | 577.2 / 569.2 | 242.0 / 240.7 | 4,199 / 4,232 |
+
+Arithmetic means of the printed boot figures give shared-head changes of -0.1 % at c1, +2.9 % at c4, -0.8 % for c8 secondary wall-time aggregate, +4.3 % on the structured probe and -3.2 % for 8k prefill, against the same-session BF16-head control. Target-only changes were -1.5 %, +2.9 %, -2.3 %, +2.8 % and -3.5 % respectively. These percentages refer to the workloads and output lengths above in this directory, not a comparison against the later live served check. Per-boot TTFT, the code and prose probes, and output totals remain in `run.log`.
+
+| arm | ready-state card-1 VRAM r1 / r2, MiB |
+| --- | ---: |
+| control | 61,424 / 61,424 |
+| target INT8, BF16 draft copy | 62,044 / 62,044 |
+| shared target/draft INT8 | 60,942 / 60,944 |
+
+The first shared-head pair freed 482 MiB relative to its control at readiness; the second freed 480 MiB. Target-only retained an additional BF16 draft copy and used 620 MiB more than control. These are sampled process-ready memory readings, not an isolated packed-weight inventory. They differ from the initial implementation report’s estimates for independently resident target and draft heads. The shared-head saving supported the later 21.5 GiB KV choice; [the headroom screen](../2026-10-18T0053Z-flashnext-vllm-screen/NOTES.md) tested 22 and 23 GiB, and [the served check](../2026-10-18T0117Z-served-check/NOTES.md) records the 21.5 GiB boot.
+
+All six boots passed known answers 20/20. Every chat request reached 512 output tokens, and every prefill request returned one token without failures. The source CLI logs record disabled EOS suppression, zero configured warm-up requests, fresh invocation seeds and separate prefill seeds; selected fields are retained. Source logs include an initial single-prompt test. Prefix-cache hit counters and host page-cache warm-up records are not retained. BF16-state arms retried retention validation and ran with interval 832. The [r4 quality gate](../2026-10-18T0006Z-flashnext-vllm-screen/NOTES.md) passed before the owner accepted the numerical change and the 2026-10-18 01:14 UTC promotion.
+
+The supplied implementation record reports that kernel tests passed before a serving dummy run failed on the shared-module path: MTP reuses the target `lm_head`. Kernel checks alone did not cover initialization of one quantized module used by both callers. The later serving boots in this directory exercised the corrected path. The initial failing boot log is unavailable in this archive; the [gotchas](../../../docs/GOTCHAS.md) retain the requirement to test full serving initialization with both scopes enabled.
+
+`kernel-screen.json` preserves the supplied isolated kernel screen from 2026-10-17 22:33 UTC, device 0, BF16 inputs, channel and group-128 INT8, with shape/M metadata and graph timing samples. It is separate evidence from the serving screen; synthetic and saved-like activation results do not establish model quality. Host workspace and extension paths were replaced by relative labels. The archive also retains benchmark JSON, `run.log`, `arm-*.env`, `known-*.txt` and selected CLI workload fields. Host model paths were replaced by the checkpoint ID and absolute result references by basenames or `.`. Full CLI logs, generated identity replies and telemetry are omitted.

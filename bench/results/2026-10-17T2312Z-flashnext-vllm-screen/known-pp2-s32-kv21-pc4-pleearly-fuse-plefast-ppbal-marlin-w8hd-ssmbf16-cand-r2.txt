@@ -1,0 +1,1 @@
+known-answers: 20/20 passed (pattern + no gibberish); 0 replies differed from round 0
