@@ -1,6 +1,10 @@
 # Qwen3.8-Flash-Next on 2x CMP 170HX (vLLM)
 
+![Recipe card: two CMP 170HX cards, measured decode and KV budget, 2026-10-18](docs/img/recipe-card-48e2edd9.png)
+
 Serving configuration, image recipe, launcher, instruments and measurements for **Qwen3.8-Flash-Next on the 2x CMP 170HX box**: two NVIDIA CMP 170HX cards (GA100, `sm_80`), with 64 GB of memory per card after the memory unlock, PCIe Gen2 x4 links and no GPU peer-to-peer access. The engine is [adrienbrault/vllm, branch `adrien/dominik-4dca58f/170hx`][fork], built on [DominikBucko/qwen38-flash-next-2x3090][base] at `4dca58f`. The served policy since **2026-10-18 01:14 UTC** uses revision **`067236d`**, tagged `served/flashnext-170hx/2026-10-18`, with INT8 target and MTP draft LM heads sharing one packed head.
+
+This recipe preserves the final recorded configuration of a Ryzen 9 5900X host with two CMP 170HX cards. That host was retired on 2026-10-19; “served” below refers to its recorded configuration and measurements, dated 2026-10-18.
 
 The checkpoint is [albucino/Qwen3.8-Flash-Next-W4A16-FP8PLE][model], served as `flashnext` on port `8022`. The policy uses pipeline parallelism across both cards, all experts resident on GPU, three MTP draft tokens, up to 32 sequences, a 131,072-token request window, BF16 recurrent state on both stages, and 21.5 GiB of BF16 KV cache per card. The shared logical KV pool holds **1,373,693 tokens** ([2026-10-18 01:17 UTC, `2026-10-18T0117Z-served-check`][r0117]). The FP8 PLE table is read from the checkpoint on host NVMe through an offload worker. This repository contains no model weights.
 

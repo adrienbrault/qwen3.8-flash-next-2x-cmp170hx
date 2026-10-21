@@ -1,0 +1,30 @@
+{
+  "goal": "Qwen3.8-Flash-Next on two CMP 170HX cards",
+  "gpus": [
+    {
+      "name": "CMP 170HX",
+      "vram": "64 GB HBM2e",
+      "limit": 175,
+      "maker": "NVIDIA"
+    },
+    {
+      "name": "CMP 170HX",
+      "vram": "64 GB HBM2e",
+      "limit": 175,
+      "maker": "NVIDIA"
+    }
+  ],
+  "cpu": "Ryzen 9 5900X",
+  "cores": "12 / 24 threads",
+  "ram": "64 GB RAM",
+  "link": "PCIe Gen2 x4 \u00b7 no P2P",
+  "memclk": "HBM NDIV 70",
+  "driver": "not archived",
+  "disk": "NVMe",
+  "nvme": {
+    "name": "Host NVMe",
+    "size": "",
+    "read": "not measured",
+    "readNote": "sequential read"
+  }
+}

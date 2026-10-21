@@ -1,6 +1,6 @@
 # Working agreement — Qwen3.8-Flash-Next on two CMP 170HX cards
 
-Read this agreement before changing the repository. The operator creates the `AGENTS.md` symlink to this file; creating that link is outside the initial preparation task.
+Read this agreement before changing the repository. `AGENTS.md` is a symlink to this file; maintain one source of truth.
 
 ## Scope
 
@@ -8,7 +8,7 @@ This repository contains the serving policy, image build wrapper, launcher, benc
 
 ## Visibility
 
-The owner will publish this repository later. Treat its contents and every future commit as public now. The commit identity authorized on 2026-10-17 is `Adrien Brault <adrien.brault@gmail.com>`; do not substitute a noreply address. The initial preparation task must leave new files untracked, with no staging, commits or push. Do not use network access or remote shell access during that task.
+The owner authorized public publication on 2026-10-21 at `https://github.com/adrienbrault/qwen3.8-flash-next-2x-cmp170hx`. Treat every file and commit as public. Commit and push authorized changes on the existing `main` branch. Use `Adrien Brault <adrien.brault@gmail.com>`; do not substitute a noreply address. The measured host was retired on 2026-10-19; preserve its Ryzen 9 5900X + two CMP 170HX measurements without implying a live deployment.
 
 - Run `bash scripts/check-public-hygiene.sh` before every future commit and `bash scripts/check-public-hygiene.sh --tree` before publication. The tree mode scans tracked files only; inspect untracked files with the same patterns before staging them.
 - Stage explicit paths only. Never use `git add .` or `git add -A`. Preserve other sessions’ work; do not revert, stage or overwrite it.

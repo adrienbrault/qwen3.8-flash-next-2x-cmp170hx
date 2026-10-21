@@ -1,0 +1,234 @@
+{
+  "id": "qwen3.8-flash-next-170hx",
+  "logo": {
+    "file": "qwen-color",
+    "alt": "Qwen"
+  },
+  "model": "Qwen3.8-Flash-Next",
+  "short": "Flash-Next",
+  "engine": "vLLM \u00b7 PP=2 \u00b7 2 \u00d7 CMP 170HX",
+  "ctx": "131k",
+  "contextTokens": 131072,
+  "sub": "W4A16 experts \u00b7 INT8 projections + heads \u00b7 BF16 KV \u00b7 MTP \u00d73",
+  "repo": "github.com/adrienbrault/qwen3.8-flash-next-2x-cmp170hx",
+  "source": "2026-10-18",
+  "method": "",
+  "pool": 1373693,
+  "poolNote": "32 sequence slots \u00b7 131,072-token request limit<br>Admission counts depend on recurrent-state overhead.",
+  "one": {
+    "agents": 1,
+    "kinds": [
+      [
+        "code",
+        237.4
+      ],
+      [
+        "structured",
+        240.1
+      ],
+      [
+        "prose",
+        171.5
+      ]
+    ],
+    "kindsNote": "thinking off \u00b7 greedy \u00b7 400-token limit",
+    "rate": 237.4,
+    "ttft": "191 ms (chat)"
+  },
+  "many": {
+    "agents": 8,
+    "sum": 565.3,
+    "each": 75.7,
+    "ttft": "282 ms",
+    "metric": "wall-time output \u00b7 tok/s",
+    "eachLabel": "decode tok/s each"
+  },
+  "conc": {
+    "x": [
+      1,
+      4,
+      8
+    ],
+    "sum": [
+      150.3,
+      385.0,
+      565.3
+    ],
+    "each": [
+      159.0,
+      105.9,
+      75.7
+    ]
+  },
+  "depth": {
+    "src": "2026-10-17 \u00b7 BF16 heads, 21 GiB KV/card",
+    "prefillLabel": "earlier-stack prefill, tok/s",
+    "prefill": [
+      [
+        8192,
+        4523
+      ],
+      [
+        126976,
+        5455
+      ]
+    ],
+    "decode": [
+      [
+        0,
+        159.0
+      ]
+    ],
+    "decodeNote": [
+      "Not measured",
+      "Decode at depth on this policy is not archived."
+    ]
+  },
+  "mem": {
+    "src": "allocation, not measured utilization",
+    "vram": {
+      "total": 128,
+      "rest": "other / untracked",
+      "label": "2 \u00d7 64 GB",
+      "note": "43 GiB KV budget \u00b7 other use untracked",
+      "segs": [
+        [
+          "kv",
+          43,
+          "KV budget"
+        ]
+      ]
+    },
+    "dram": {
+      "total": 64,
+      "rest": "untracked",
+      "label": "64 GB installed",
+      "note": "Utilization not archived",
+      "segs": []
+    },
+    "q": {
+      "kv": "BF16"
+    },
+    "disk": [
+      "FP8 PLE",
+      "checkpoint table read from host NVMe"
+    ]
+  },
+  "energy": {
+    "at": "none",
+    "basis": "Configured GPU caps only \u00b7 decode power not measured"
+  },
+  "setup": [
+    [
+      "GPUs",
+      "pipeline \u00d72 \u00b7 PCIe Gen2 x4 \u00b7 no P2P"
+    ],
+    [
+      "drafts",
+      "MTP \u00d73 \u00b7 draft backbone BF16"
+    ],
+    [
+      "weights",
+      "experts on GPU \u00b7 Marlin W4A16 / W8A16"
+    ],
+    [
+      "PLE",
+      "native row reads \u00b7 host NVMe offload"
+    ]
+  ],
+  "evals": {
+    "kind": "checks",
+    "items": [
+      [
+        "20/20",
+        "answers"
+      ],
+      [
+        "PASS",
+        "head gate",
+        "10-18"
+      ]
+    ]
+  },
+  "power": {
+    "g0": 175,
+    "g1": 175,
+    "cap": 175,
+    "approx": false,
+    "mark": "",
+    "hideEnergy": true,
+    "note": "175 W limit per card \u00b7 draw not measured",
+    "at": {
+      "one": [
+        "\u2264",
+        350
+      ],
+      "many": [
+        "\u2264",
+        350
+      ]
+    },
+    "label": "Configured GPU caps, both cards"
+  },
+  "cpuRole": "host + PLE",
+  "facts": [
+    [
+      "1.37M",
+      "KV pool, tokens"
+    ],
+    [
+      "32",
+      "sequence slots"
+    ],
+    [
+      "131k",
+      "request window"
+    ]
+  ],
+  "stack": [
+    "vLLM \u00b7 PP=2",
+    "W4A16 experts \u00b7 INT8 projections + heads",
+    "BF16 KV + recurrent state",
+    "MTP \u00d73 \u00b7 native PLE"
+  ],
+  "patches": null,
+  "provenance": {
+    "decode": "bench/results/2026-10-18T0117Z-served-check/NOTES.md",
+    "prefill": "bench/results/2026-10-17T2202Z-flashnext-vllm-screen/NOTES.md (earlier BF16-head configuration)",
+    "quality": "bench/results/2026-10-18T0006Z-flashnext-vllm-screen/NOTES.md (21 GiB KV/card)",
+    "power": "bench/results/2026-10-16T0833Z-morrow-recipe-screen/NOTES.md (configured 175 W caps only)",
+    "hardware": "README.md: Conditions and Reproducing",
+    "runtime": "067236d1958a27018eb9d35651cc1e8a822a2274"
+  },
+  "hardware": {
+    "goal": "Qwen3.8-Flash-Next on two CMP 170HX cards",
+    "gpus": [
+      {
+        "name": "CMP 170HX",
+        "vram": "64 GB HBM2e",
+        "limit": 175,
+        "maker": "NVIDIA"
+      },
+      {
+        "name": "CMP 170HX",
+        "vram": "64 GB HBM2e",
+        "limit": 175,
+        "maker": "NVIDIA"
+      }
+    ],
+    "cpu": "Ryzen 9 5900X",
+    "cores": "12 / 24 threads",
+    "ram": "64 GB RAM",
+    "link": "PCIe Gen2 x4 \u00b7 no P2P",
+    "memclk": "HBM NDIV 70",
+    "driver": "not archived",
+    "disk": "NVMe",
+    "nvme": {
+      "name": "Host NVMe",
+      "size": "",
+      "read": "not measured",
+      "readNote": "sequential read"
+    }
+  },
+  "brand": "170HX"
+}
